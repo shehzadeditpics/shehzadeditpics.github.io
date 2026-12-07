@@ -81,6 +81,62 @@ html[data-sp-theme=white] .fx-hero{--a1:#3d8bff;--a2:#8b5cf6;--bt:#fff}
 
 <script>try{var t=localStorage.getItem('shehzad_pic_theme');if(['royal','purple','neon','white','cyber'].indexOf(t)>-1)document.documentElement.setAttribute('data-sp-theme',t)}catch(e){}</script>
 <script src="nikah-menu.js" defer></script>
+<style id="sp-premium-nav">
+/* ===== Premium sidebar (tools list) – visual only, layout untouched ===== */
+html{scroll-behavior:smooth}
+html{--sp1:#00e5ff;--sp2:#8a5cff}
+html[data-sp-theme=royal]{--sp1:#f5c451;--sp2:#3b82f6}
+html[data-sp-theme=purple]{--sp1:#ff5cf0;--sp2:#8a5cff}
+html[data-sp-theme=neon]{--sp1:#39ff88;--sp2:#00e5ff}
+html[data-sp-theme=cyber]{--sp1:#00e5ff;--sp2:#0077ff}
+html[data-sp-theme=white]{--sp1:#3d8bff;--sp2:#8b5cf6}
+html body #nav{
+  position:relative;padding:12px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(127,127,127,.12),rgba(127,127,127,.04));
+  border:1px solid rgba(127,127,127,.24);
+  box-shadow:0 18px 50px -28px var(--sp1),inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  scrollbar-width:thin;scrollbar-color:var(--sp1) transparent;
+}
+html body #nav::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sp1),var(--sp2),transparent);opacity:.9}
+html body #nav::-webkit-scrollbar{width:6px}
+html body #nav::-webkit-scrollbar-thumb{background:linear-gradient(var(--sp1),var(--sp2));border-radius:6px}
+html body #nav h2,html body #nav h3,html body #nav h4,html body #nav h5,html body #nav .cat,html body #nav .group,html body #nav .nav-title,html body #nav small{
+  font-family:Sora,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.65;margin:14px 8px 6px;
+}
+html body #nav a,html body #nav button,html body #nav [role=button],html body #nav li{
+  position:relative;font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:14px;color:inherit;
+  border-radius:14px;border:1px solid transparent;
+  background:rgba(127,127,127,.07);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s;
+  cursor:pointer;text-decoration:none;
+}
+html body #nav a:hover,html body #nav button:hover,html body #nav [role=button]:hover,html body #nav li:hover{
+  transform:translateX(5px);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--sp1) 20%,transparent),color-mix(in srgb,var(--sp2) 8%,transparent));
+  border-color:color-mix(in srgb,var(--sp1) 45%,transparent);
+  box-shadow:0 10px 26px -16px var(--sp1);
+}
+html body #nav a:active,html body #nav button:active,html body #nav li:active{transform:translateX(3px) scale(.98)}
+html body #nav .active,html body #nav .on,html body #nav .sel,html body #nav .selected,html body #nav .current,
+html body #nav [aria-current],html body #nav [aria-selected=true],html body #nav [aria-pressed=true]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--sp1) 30%,transparent),color-mix(in srgb,var(--sp2) 14%,transparent));
+  border-color:color-mix(in srgb,var(--sp1) 70%,transparent);
+  box-shadow:inset 4px 0 0 var(--sp1),0 12px 30px -16px var(--sp1);
+}
+html body #nav a:focus-visible,html body #nav button:focus-visible{outline:2px solid var(--sp1);outline-offset:2px}
+@media(max-width:760px){html body #nav{border-radius:18px;padding:10px}html body #nav a:hover,html body #nav button:hover,html body #nav li:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body #nav *{transition:none!important}}
+
+/* ===== Open-in-browser tip ===== */
+#sp-wv{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:10px auto;width:min(1120px,calc(100% - 24px));padding:12px 44px 12px 16px;border-radius:16px;font-family:Sora,system-ui,sans-serif;font-size:13px;line-height:1.6;color:#eaf2ff;background:linear-gradient(135deg,#14204a,#2a1b5e);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 36px -24px #8a5cff}
+#sp-wv b{color:#fff}
+#sp-wv .ur{direction:rtl;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:15px;flex-basis:100%;text-align:center;opacity:.92}
+#sp-wv .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#sp-wv button,#sp-wv a.go{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 14px;border-radius:999px;font-weight:700;font-size:12px;color:#04101f;background:linear-gradient(90deg,#00e5ff,#8a5cff);text-align:center}
+#sp-wv button.x{position:absolute;right:10px;top:10px;padding:2px 9px;font-size:18px;line-height:1.2;color:#fff;background:rgba(255,255,255,.14)}
+</style>
 </head>
 <body><div dir="rtl" lang="ar" style="text-align:center;font-size:30px;padding:12px;font-family:'Noto Naskh Arabic','Amiri',serif;color:#4c1d95;background:#f5f3ff">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <!-- ===== FX HERO SLIDESHOW ===== -->
@@ -335,6 +391,40 @@ html[data-sp-theme=white] .fx-hero{--a1:#3d8bff;--a2:#8b5cf6;--bt:#fff}
 </script>
 
 <script>window.__START__="home"</script>
+<script>
+/* Open-in-browser / desktop-site tip (shows once on phones and in-app browsers; can be dismissed) */
+(function(){
+  try{ if(localStorage.getItem('sp_wv_hide')==='1') return; }catch(e){}
+  var ua=navigator.userAgent||'';
+  var mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  var inapp=/FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|Messenger|MicroMessenger|Telegram|Line\//i.test(ua)||/; wv\)/.test(ua);
+  if(!mobile&&!inapp) return;
+  var android=/Android/i.test(ua);
+  var url=location.href;
+  var box=document.createElement('div');box.id='sp-wv';box.setAttribute('role','note');
+  box.innerHTML='<span><b>Best experience:</b> open this website in your phone’s browser (Chrome / Safari) and turn on <b>Desktop site</b> for the full web view.</span>'+
+    '<span class="ur" lang="ur">بہترین تجربے کے لیے اس ویب سائٹ کو Chrome یا Safari براؤزر میں کھولیں اور &quot;Desktop site&quot; آن کریں۔</span>'+
+    '<span class="acts"></span><button class="x" type="button" aria-label="Close">×</button>';
+  var acts=box.querySelector('.acts');
+  if(android&&inapp){
+    var a=document.createElement('a');a.className='go';
+    a.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end';
+    a.textContent='Open in Chrome';acts.appendChild(a);
+  }
+  var c=document.createElement('button');c.type='button';c.textContent='Copy link';
+  c.addEventListener('click',function(){
+    function ok(){c.textContent='Copied ✓';setTimeout(function(){c.textContent='Copy link'},2000)}
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,ok);return;} }catch(e){}
+    var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok();
+  });
+  acts.appendChild(c);
+  box.querySelector('.x').addEventListener('click',function(){
+    box.remove();try{localStorage.setItem('sp_wv_hide','1')}catch(e){}
+  });
+  var hero=document.getElementById('fx-hero');
+  if(hero&&hero.parentNode) hero.parentNode.insertBefore(box,hero); else document.body.insertBefore(box,document.body.firstChild);
+})();
+</script>
 <script src="app.js" defer></script>
 <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js" defer></script>
 <script src="https://files.bpcontent.cloud/2026/12/03/04/20261203040433-FTGMKKOS.js" defer></script>
