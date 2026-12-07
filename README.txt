@@ -1,1 +1,1 @@
-Upload index.html, style.css and app.js together in the same website folder, replacing the old versions. Keep any other existing assets/scripts (such as nikah-menu.js and cnic-tab.js) in that folder unchanged. The Theme button now opens five themes; the selected theme is saved in the browser.
+Upload ALL files in this folder to your GitHub repo (replace old ones). New: privacy.html, contact.html, faq.html, banner.jpg. Delete test.html from the repo. Keep cnic-tab.js on GitHub if it already exists there (it was not in this zip).
