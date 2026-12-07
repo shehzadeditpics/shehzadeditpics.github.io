@@ -17,7 +17,7 @@ function sizeOk(w,h){if(!(w>=1&&h>=1)){toast('Enter a width and height of at lea
 
 /* nav */
 function buildNav(){{const fp=[...document.querySelectorAll('#seo p')].pop();if(fp&&!fp.dataset.f){fp.dataset.f=1;fp.insertAdjacentHTML('beforeend',FORMS.map(f=>`<a href="${f[0]}">${f[2]}</a> · `).join(''))}}$('#nav').innerHTML='<div class="brand">Shehzad Pic Resize <i>Pro</i></div>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${S.tool===k?'on':''}" ${S.tool===k?'aria-current="page"':''}><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')+FORMS.map(f=>`<a href="${f[0]}"><span aria-hidden="true">${f[3]}</span>${f[1]}</a>`).join('')+'<div class="sp"></div><button id="up"><span aria-hidden="true">⬆</span>Upload</button><button id="th"><span aria-hidden="true">◐</span><span class="lbl">Theme</span></button>';
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)nav(b.dataset.t);else if(b.id==='up')$('#file').click();else if(b.id==='th'){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'}}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)nav(b.dataset.t);else if(b.id==='up')$('#file').click();else if(b.id==='th'){if(window.ShehzadThemes)window.ShehzadThemes.open()}}}
 
 /* loading */
 function load(f){if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('Choose a JPG, PNG or WebP image.');return}
@@ -453,3 +453,40 @@ $('#tool').innerHTML=`<h2>About</h2><p>Shehzad Pic Resize Pro is a set of image 
 ${q('Why did my compressed file miss the target size?','Some images can’t get that small without heavy quality loss. The tool tells you and shows the smallest result. You can allow it to reduce dimensions.')}${q('Does PNG keep transparency?','Yes. JPG can’t store transparency, so transparent areas become white when you save as JPG.')}${q('Can I remove a photo’s background automatically?','No. That needs an AI model, which isn’t included. You can fill transparent areas with a colour.')}${q('How do I save a PDF?','After any result appears, press Download PDF next to the JPG download button.')}${q('Are the passport sizes official?','No. They are editable presets. Always check the rules of the office that will receive the photo.')}`}
 
 let DL=null;(async()=>{try{DL=await claude.use('downloads')}catch(e){}})();buildNav();go(window.__START||'home');
+
+/* ===== Theme chooser fallback: makes the Theme button work on every page that loads app.js =====
+   index.html already defines window.ShehzadThemes itself, so this block does nothing there. */
+(function(){
+  if(window.ShehzadThemes)return;
+  var valid=['royal','purple','neon','white','cyber'],root=document.documentElement,modal=null;
+  var OPTS=[['royal','Royal Blue Pro','Elegant blue &amp; gold'],['purple','Purple Premium','Signature purple look'],['neon','Neon Dark Pro','Dark neon atmosphere'],['white','Modern White','Minimal &amp; clean'],['cyber','Cyber Pro','Futuristic black &amp; cyan']];
+  function build(){
+    if(modal)return modal;
+    modal=document.getElementById('sp-theme-modal');
+    if(!modal){
+      modal=document.createElement('div');modal.id='sp-theme-modal';modal.setAttribute('aria-hidden','true');
+      modal.innerHTML='<div class="sp-theme-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-theme-title"><div class="sp-theme-head"><div><strong id="sp-theme-title">Choose Your Theme</strong><small>Personalize your workspace</small></div><button class="sp-theme-close" type="button" aria-label="Close">\u00d7</button></div><div class="sp-theme-grid">'+
+        OPTS.map(function(o,i){return '<button class="sp-theme-option'+(i===4?' sp-theme-wide':'')+'" data-sp-theme-choice="'+o[0]+'" aria-pressed="false"><span class="sp-theme-preview '+o[0]+'"><i></i><i></i><i></i></span><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+
+        '</div><p class="sp-theme-saved">\u2713 Your selected theme is automatically saved on this device.</p></div>';
+      document.body.appendChild(modal);
+    }
+    modal.addEventListener('click',function(e){
+      var b=e.target.closest('[data-sp-theme-choice]');
+      if(b){apply(b.dataset.spThemeChoice);return}
+      if(e.target===modal||e.target.closest('.sp-theme-close'))close();
+    });
+    return modal;
+  }
+  function apply(name){
+    if(valid.indexOf(name)<0)name='purple';
+    root.dataset.spTheme=name;root.removeAttribute('data-theme');
+    try{localStorage.setItem('shehzad_pic_theme',name)}catch(e){}
+    if(modal)modal.querySelectorAll('[data-sp-theme-choice]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.spThemeChoice===name))});
+  }
+  function open(){build();apply(root.dataset.spTheme||'purple');modal.classList.add('sp-theme-open');modal.setAttribute('aria-hidden','false')}
+  function close(){if(!modal)return;modal.classList.remove('sp-theme-open');modal.setAttribute('aria-hidden','true')}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var saved='purple';try{saved=localStorage.getItem('shehzad_pic_theme')||'purple'}catch(e){}
+  apply(saved);
+  window.ShehzadThemes={open:open,close:close,apply:apply};
+})();

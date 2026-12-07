@@ -9,6 +9,7 @@
 <meta property="og:description" content="Free online image tools: resize, crop, compress to 50 KB, convert JPG PNG WebP, make">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('shehzad_pic_theme');if(['royal','purple','neon','white','cyber'].indexOf(t)>-1)document.documentElement.setAttribute('data-sp-theme',t)}catch(e){}</script>
 <script src="nikah-menu.js" defer></script>
 </head>
 <body><div dir="rtl" lang="ar" style="text-align:center;font-size:30px;padding:12px;font-family:'Noto Naskh Arabic','Amiri',serif;color:#4c1d95;background:#f5f3ff">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -16,8 +17,37 @@
 <div id="toast" role="status"></div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
 
+<!-- Shehzad Pic Resize Pro: premium theme chooser -->
+<div id="sp-theme-modal" aria-hidden="true">
+  <div class="sp-theme-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-theme-title">
+    <div class="sp-theme-head"><div><strong id="sp-theme-title">Choose Your Theme</strong><small>Personalize your workspace</small></div><button class="sp-theme-close" type="button" aria-label="Close">×</button></div>
+    <div class="sp-theme-grid">
+      <button class="sp-theme-option" data-sp-theme-choice="royal" aria-pressed="false"><span class="sp-theme-preview royal"><i></i><i></i><i></i></span><b>Royal Blue Pro</b><small>Elegant blue &amp; gold</small></button>
+      <button class="sp-theme-option" data-sp-theme-choice="purple" aria-pressed="false"><span class="sp-theme-preview purple"><i></i><i></i><i></i></span><b>Purple Premium</b><small>Signature purple look</small></button>
+      <button class="sp-theme-option" data-sp-theme-choice="neon" aria-pressed="false"><span class="sp-theme-preview neon"><i></i><i></i><i></i></span><b>Neon Dark Pro</b><small>Dark neon atmosphere</small></button>
+      <button class="sp-theme-option" data-sp-theme-choice="white" aria-pressed="false"><span class="sp-theme-preview white"><i></i><i></i><i></i></span><b>Modern White</b><small>Minimal &amp; clean</small></button>
+      <button class="sp-theme-option sp-theme-wide" data-sp-theme-choice="cyber" aria-pressed="false"><span class="sp-theme-preview cyber"><i></i><i></i><i></i></span><b>Cyber Pro</b><small>Futuristic black &amp; cyan</small></button>
+    </div>
+    <p class="sp-theme-saved">✓ Your selected theme is automatically saved on this device.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const root=document.documentElement,modal=document.getElementById('sp-theme-modal');
+  if(!modal)return;
+  const valid=['royal','purple','neon','white','cyber'];
+  function apply(name){if(!valid.includes(name))name='purple';root.dataset.spTheme=name;root.removeAttribute('data-theme');try{localStorage.setItem('shehzad_pic_theme',name)}catch(e){}modal.querySelectorAll('[data-sp-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.spThemeChoice===name)));}
+  function open(){modal.classList.add('sp-theme-open');modal.setAttribute('aria-hidden','false')}
+  function close(){modal.classList.remove('sp-theme-open');modal.setAttribute('aria-hidden','true')}
+  modal.addEventListener('click',e=>{const b=e.target.closest('[data-sp-theme-choice]');if(b){apply(b.dataset.spThemeChoice);return}if(e.target===modal||e.target.closest('.sp-theme-close'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  let saved='purple';try{saved=localStorage.getItem('shehzad_pic_theme')||'purple'}catch(e){}apply(saved);
+  window.ShehzadThemes={open,close,apply};
+})();
+</script>
+
 <!-- ===== SHEHZAD PIC RESIZE PRO: FOOTER + WHATSAPP =====
-     Isko apne page ke </body> se just pehle paste karein. -->
+     Isko apne page ke &lt;/body&gt; se just pehle paste karein. -->
 
 <style>
   .site-footer{background:#000;color:#fff;padding:32px 20px 100px;font-family:Arial,sans-serif;line-height:1.6}
