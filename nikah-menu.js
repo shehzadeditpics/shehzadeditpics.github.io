@@ -29,7 +29,7 @@
     return out;
   }
 
-  /* 1) left sidebar: "Marriage Form" -> bride icon + نکاح نامہ */
+  /* 1) left sidebar: "Marriage Form" -> simple link with نکاح نامہ (no picture) */
   function fixSidebar() {
     findText(/^\s*Marriage\s*Form\s*$/i).forEach(function (t) {
       var label = t.parentNode;
@@ -37,15 +37,6 @@
       if (item.getAttribute('data-nikah')) return;
       item.setAttribute('data-nikah', '1');
       t.nodeValue = TITLE;
-      var ic = null, k;
-      for (k = 0; k < item.children.length; k++) {
-        var c = item.children[k];
-        if (c !== label && !c.contains(label) && !label.contains(c) && c.textContent.trim().length <= 3) { ic = c; break; }
-      }
-      var im = img(ICON_SM, 26, 8);
-      im.style.display = 'inline-block'; im.style.verticalAlign = 'middle';
-      if (ic) { ic.textContent = ''; ic.appendChild(im); }
-      else item.insertBefore(im, item.firstChild);
       go(item);
     });
   }
@@ -75,8 +66,16 @@
       texts[texts.length - 2].nodeValue = TITLE;
       var iconHost = null, first = cl.firstElementChild;
       if (first && !first.contains(texts[texts.length - 1]) && !first.contains(texts[texts.length - 2])) iconHost = first;
-      /* plain tile like the others: keep its own icon box, just a simple emoji */
-      if (iconHost) { iconHost.textContent = '\uD83D\uDCDC'; }
+      /* keep the tile's own icon box, but show the bride picture inside it */
+      if (iconHost) {
+        iconHost.textContent = '';
+        var pic = document.createElement('img');
+        pic.src = ICON; pic.alt = ''; pic.draggable = false;
+        pic.style.cssText = 'width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block';
+        iconHost.style.padding = '0';
+        iconHost.style.overflow = 'hidden';
+        iconHost.appendChild(pic);
+      }
     }
     go(cl);
     var info = findText(/^\s*Info\s*$/)[0];
