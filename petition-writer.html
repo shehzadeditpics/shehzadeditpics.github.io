@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petition Writer / عرائض نویسی – Shehzad Edit Pics</title>
+<meta name="description" content="Free Petition Writer (عرائض نویسی): Mukhtiar Nama, Iqrar Nama, Hiba Nama, Halafnama, Wasiyat Nama and Rent Agreement for stamp paper. Plus Image to PDF and photo size in KB tools.">
+<link rel="canonical" href="https://shehzadeditpics.github.io/petition-writer.html">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>try{var t=localStorage.getItem('shehzad_pic_theme');if(['royal','purple','neon','white','cyber'].indexOf(t)>-1)document.documentElement.setAttribute('data-sp-theme',t)}catch(e){}</script>
+<style>
+.pw{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--tx,#1e1b2e)}
+.pw a.back{display:inline-block;margin-bottom:10px;color:var(--ac,#7c3aed);font-weight:700;text-decoration:none}
+.pw h1{font-size:26px;margin:0 0 4px}
+.pw .sub{color:var(--mu,#6b6880);margin:0 0 14px;font-size:14px}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button,.chips button{border:1px solid var(--bd,#ddd6fe);background:var(--pn,#fff);color:var(--tx,#1e1b2e);border-radius:999px;padding:9px 15px;font:600 14px system-ui;cursor:pointer}
+.tabs button.on,.chips button.on{background:var(--ac,#7c3aed);border-color:var(--ac,#7c3aed);color:#fff}
+.chips button{font-family:'Noto Nastaliq Urdu',system-ui,serif;font-size:13px;padding:6px 14px;line-height:2}
+.card{background:var(--pn,#fff);border:1px solid var(--bd,#ddd6fe);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;font-family:'Noto Nastaliq Urdu',system-ui,serif;line-height:2;direction:rtl;text-align:right}
+.fld input[type=text],.fld textarea,.card input[type=number],.card input[type=file]{width:100%;padding:9px 11px;border:1px solid var(--bd,#ddd6fe);border-radius:10px;font:15px system-ui;background:#fff;color:#1e1b2e;direction:rtl}
+.fld textarea{min-height:84px;resize:vertical}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:700 14px system-ui;color:#fff;background:var(--ac,#7c3aed);cursor:pointer}
+.btn.g{background:transparent;color:var(--ac,#7c3aed);border:1px solid var(--ac,#7c3aed)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0 12px}
+#pvw{overflow:hidden;margin:0 auto;border:1px solid var(--bd,#ddd6fe);background:#cfd3da;border-radius:6px}
+#sheet{width:794px;height:1123px;background:#fff;color:#111;box-sizing:border-box;padding:56px 60px 48px;overflow:hidden;transform-origin:top left;direction:rtl;text-align:justify;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;font-size:16px;line-height:2.15}
+#sheet.stamp{padding-top:310px}
+#sheet .ttl{text-align:center;font-size:1.35em;margin:0 0 6px;text-decoration:underline;font-weight:700}
+#sheet p{margin:0 0 6px}
+#sheet ol{margin:0 0 6px;padding-right:22px}
+#sheet .bx{border:1px dashed #555;padding:2px 10px;margin:4px 0;white-space:pre-line}
+#sheet .bl{color:#777;letter-spacing:1px}
+#sheet .ft{margin-top:14px;display:flex;justify-content:space-between;gap:20px;font-size:.92em}
+#sheet .sg{border-top:1px solid #111;min-width:170px;text-align:center;padding-top:2px;margin-top:34px}
+.note{font-size:12px;color:var(--mu,#6b6880);margin-top:10px;line-height:1.6}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--bd,#ddd6fe)}
+.hide{display:none}
+@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#pvw{border:0;background:none;height:auto!important;overflow:visible}#sheet{position:absolute;left:0;top:0;transform:none!important}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<main class="pw">
+<a class="back" href="index.html">← Back to Home</a>
+<h1>Petition Writer / عرائض نویسی</h1>
+<p class="sub">Fill the short form, get a print-ready A4 stamp paper draft (PDF / JPG 4K). Everything stays in your browser.</p>
+
+<div class="tabs"><button class="on" data-tab="docs">📄 Documents / دستاویزات</button><button data-tab="tools">🛠 Tools</button></div>
+
+<section id="tab-docs">
+  <div class="chips" id="chips"></div>
+  <div class="card"><h2 id="ftitle"></h2><div id="fields"></div>
+    <label class="chk"><input type="checkbox" id="stampTop" checked> Stamp paper: top part blank (اسٹامپ پیپر کے لیے اوپر جگہ خالی)</label>
+    <div class="row"><button class="btn" id="bPdf">⬇ PDF</button><button class="btn" id="bJpg">⬇ JPG 4K</button><button class="btn g" id="bPrint">🖨 Print</button></div>
+    <p class="note" id="msg"></p>
+  </div>
+  <div id="pvw"><div id="sheet"></div></div>
+  <p class="note">These drafts are provided for convenience only. Property, family and court matters differ by case: please have the final text checked by a lawyer / document writer and use the stamp paper value required by your local authority.</p>
+</section>
+
+<section id="tab-tools" class="hide">
+  <div class="card"><h2>Image to PDF / تصویر سے پی ڈی ایف</h2>
+    <input type="file" id="ip" accept="image/*" multiple><div class="thumbs" id="ipt"></div>
+    <div class="row"><button class="btn" id="ipgo">Create PDF (one image per A4 page)</button></div><p class="note" id="ipm"></p></div>
+  <div class="card"><h2>Photo to exact size in KB / تصویر کا سائز KB میں</h2>
+    <input type="file" id="kf" accept="image/*"><div class="fld" style="margin-top:8px"><label for="kk" style="direction:ltr;text-align:left">Target size (KB) — result will be at or just below it</label><input type="number" id="kk" value="50" min="5" max="5000"></div>
+    <div class="row"><button class="btn" id="kgo">Compress to target</button></div><p class="note" id="km"></p></div>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var V={},cur='poa';
+function B(k){var v=(V[k]||'').trim();return v?'<b>'+esc(v)+'</b>':'<span class="bl">…………………</span>'}
+function M(k){var v=(V[k]||'').trim();return v?'<div class="bx">'+esc(v)+'</div>':'<div class="bx"><span class="bl">……………………………………………………………</span></div>'}
+function P(pre,suf){return '<p>'+pre+'</p>'}
+var PW='بیع و فروخت کرنے، قیمت وصول کرنے، رسید لکھ کر دینے، بیع نامہ تحریر و تصدیق کرانے، سب رجسٹرار کے روبرو پیش ہو کر رجسٹری کرانے، انتقالِ میوٹیشن و اندراج کرانے اور متعلقہ محکمہ جات (مال، ریونیو، رجسٹریشن) میں ہماری جانب سے پیش ہو کر دستخط و انگوٹھا لگانے کا';
+var PER=[['an','نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['aa','پتہ']];
+var T={
+poa:{n:'مختار نامہ خاص',f:[['pr','مختار نامہ دہندگان (نام، ولدیت، شناختی کارڈ، پتہ — ہر ایک نئی لائن میں)','t'],['an','مختار کا نام'],['af','مختار کی ولدیت'],['ac','مختار کا شناختی کارڈ نمبر'],['aa','مختار کا پتہ'],['prop','جائیداد / اراضی کی تفصیل (موضع، کھاتہ، خسرہ، رقبہ)','t'],['pw','اختیارات','t',PW]],
+ b:function(){return P('میں / ہم مختار نامہ دہندگان:')+M('pr')+P('حال اقرار کرتا / کرتے ہیں کہ ہم نے '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' سکنہ '+B('aa')+' (جسے آئندہ "مختار" کہا جائے گا) کو اپنا مختارِ خاص مقرر کیا ہے، تاکہ وہ مندرجہ ذیل جائیداد:')+M('prop')+P('کے سلسلہ میں ہماری جانب سے '+esc(V.pw||PW)+' مکمل اختیار رکھتا ہے۔')+P('مختار کا ہر وہ عمل جو اس مختار نامہ کے تحت کیا جائے گا ہمیں بسر و چشم منظور و قبول ہو گا۔ لہٰذا یہ مختار نامہ خاص بطور سند لکھ دیا کہ وقت ضرورت کام آئے۔')}},
+iq:{n:'اقرار نامہ',f:[['an','اقرار کنندہ کا نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['aa','پتہ'],['bn','جس کے حق میں اقرار ہے (نام، ولدیت، شناختی کارڈ)'],['sub','اقرار کی تفصیل','t'],['amt','رقم (اگر ہو)']],
+ b:function(){return P('میں '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' سکنہ '+B('aa')+' بقائمی ہوش و حواس، بلا جبر و اکراہ اقرار کرتا / کرتی ہوں کہ:')+M('sub')+P('مذکورہ اقرار '+B('bn')+' کے حق میں ہے۔'+(V.amt?' رقم: روپے '+B('amt')+' ہے۔':''))+P('اس اقرار نامہ کی خلاف ورزی کی صورت میں میں قانونی طور پر ذمہ دار ہوں گا / گی۔ لہٰذا یہ اقرار نامہ تحریر کر دیا تاکہ سند رہے اور بوقت ضرورت کام آئے۔')}},
+hb:{n:'ہبہ نامہ',f:[['an','واہب (ہبہ کرنے والا) کا نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['aa','پتہ'],['bn','موہوب لہ (جس کو ہبہ کیا) کا نام'],['bf','ولدیت'],['bc','شناختی کارڈ نمبر'],['rel','رشتہ'],['prop','ہبہ شدہ جائیداد کی تفصیل','t']],
+ b:function(){return P('میں '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' سکنہ '+B('aa')+' (واہب) اپنی خوشی، رضامندی اور بقائمی ہوش و حواس، بلا جبر و اکراہ اقرار کرتا / کرتی ہوں کہ مندرجہ ذیل جائیداد جو میری ملکیت ہے:')+M('prop')+P('میں نے بلا کسی عوض اپنے '+B('rel')+' '+B('bn')+' ولد '+B('bf')+' شناختی کارڈ نمبر '+B('bc')+' (موہوب لہ) کو ہبہ کر دی ہے اور اس کا قبضہ بھی موہوب لہ کو دے دیا ہے۔ موہوب لہ نے ہبہ قبول کر لیا ہے۔')+P('آئندہ مجھے یا میرے ورثاء کو اس جائیداد پر کوئی دعویٰ یا اعتراض کا حق نہ ہو گا۔ لہٰذا یہ ہبہ نامہ لکھ دیا تاکہ سند رہے۔')}},
+hf:{n:'حلف نامہ',f:[['an','حلف اٹھانے والے کا نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['aa','پتہ'],['stmt','بیان (ہر نکتہ نئی لائن میں)','t'],['purpose','حلف نامہ کس غرض / کس کے پاس پیش کرنا ہے']],
+ b:function(){var s=(V.stmt||'').split('\n').filter(function(x){return x.trim()}).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')||'<li><span class="bl">……………………………………………………</span></li>';return P('میں '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' سکنہ '+B('aa')+' بحلف بیان کرتا / کرتی ہوں کہ:')+'<ol>'+s+'</ol>'+P('یہ حلف نامہ '+B('purpose')+' کے لیے پیش کیا جاتا ہے۔')+P('تصدیق: میں تصدیق کرتا / کرتی ہوں کہ مندرجہ بالا بیان میرے علم اور یقین کے مطابق درست ہے اور اس میں کوئی بات چھپائی نہیں گئی۔')}},
+ws:{n:'وصیت نامہ',f:[['an','وصیت کرنے والے کا نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['aa','پتہ'],['bq','وصیت کی تفصیل (کس کو کیا ملے گا)','t'],['ex','وصیت پر عمل کرانے والا (وصی) کا نام و پتہ']],
+ b:function(){return P('میں '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' سکنہ '+B('aa')+' بقائمی ہوش و حواس، بلا جبر و اکراہ وصیت کرتا / کرتی ہوں کہ میرے انتقال کے بعد:')+M('bq')+P('اس وصیت پر عمل درآمد کے لیے میں '+B('ex')+' کو اپنا وصی مقرر کرتا / کرتی ہوں۔')+P('نوٹ: شرعاً وصیت کل ترکہ کے ایک تہائی تک نافذ ہوتی ہے اور وارث کے حق میں وصیت دیگر ورثاء کی رضامندی سے نافذ ہوتی ہے۔ میں اس وصیت کو کسی بھی وقت منسوخ یا تبدیل کرنے کا حق رکھتا / رکھتی ہوں۔')}},
+rt:{n:'کرایہ نامہ',f:[['an','مالک مکان کا نام'],['af','ولدیت'],['ac','شناختی کارڈ نمبر'],['bn','کرایہ دار کا نام'],['bf','ولدیت'],['bc','شناختی کارڈ نمبر'],['prop','کرایہ پر دی گئی جائیداد کا پتہ / تفصیل','t'],['rent','ماہانہ کرایہ (روپے)'],['adv','ایڈوانس / سکیورٹی (روپے)'],['mon','مدت (ماہ)'],['st','آغاز کی تاریخ']],
+ b:function(){return P('یہ کرایہ نامہ مابین '+B('an')+' ولد '+B('af')+' شناختی کارڈ نمبر '+B('ac')+' (مالک مکان) اور '+B('bn')+' ولد '+B('bf')+' شناختی کارڈ نمبر '+B('bc')+' (کرایہ دار) مندرجہ ذیل شرائط پر طے پایا:')+'<ol><li>جائیداد: '+B('prop')+'۔</li><li>ماہانہ کرایہ روپے '+B('rent')+' ہو گا جو ہر ماہ کی ۱۰ تاریخ تک ادا کیا جائے گا۔</li><li>ایڈوانس / سکیورٹی روپے '+B('adv')+' مالک مکان کے پاس رہے گا جو خالی کرتے وقت منہا کر کے واپس ہو گا۔</li><li>مدت '+B('mon')+' ماہ، بتاریخ '+B('st')+' سے شروع ہو گی۔</li><li>بجلی، گیس اور پانی کے بل کرایہ دار ادا کرے گا۔</li><li>کرایہ دار مالک کی اجازت کے بغیر جائیداد آگے کرایہ پر نہیں دے گا اور نہ اس میں تبدیلی کرے گا۔</li><li>کوئی بھی فریق ایک ماہ پیشگی اطلاع دے کر معاہدہ ختم کر سکتا ہے۔</li><li>مدت ختم ہونے پر کرایہ دار جائیداد اصل حالت میں خالی کر کے مالک کو واپس کرے گا۔</li></ol>'+P('فریقین نے یہ معاہدہ پڑھ سن کر، سمجھ کر دستخط کیے۔')}}
+};
+var ORDER=['poa','iq','hb','hf','ws','rt'];
+var COMMON=[['place','مقام'],['date','تاریخ'],['w1','گواہ نمبر 1 (نام و شناختی کارڈ)'],['w2','گواہ نمبر 2 (نام و شناختی کارڈ)']];
+function foot(){return '<div class="ft"><div>مقام: '+B('place')+'<br>تاریخ: '+B('date')+'</div><div class="sg">دستخط / انگوٹھا</div></div><div class="ft"><div>گواہ نمبر 1: '+B('w1')+'<div class="sg">دستخط</div></div><div>گواہ نمبر 2: '+B('w2')+'<div class="sg">دستخط</div></div></div>'}
+function chips(){$('#chips').innerHTML=ORDER.map(function(k){return '<button data-k="'+k+'"'+(k===cur?' class="on"':'')+'>'+T[k].n+'</button>'}).join('')}
+function form(){var t=T[cur];$('#ftitle').textContent=t.n;$('#fields').innerHTML=t.f.concat(COMMON).map(function(f){var id='f_'+f[0],val=V[f[0]]!=null?V[f[0]]:(f[3]||'');if(f[3]&&V[f[0]]==null)V[f[0]]=f[3];return '<div class="fld"><label for="'+id+'">'+f[1]+'</label>'+(f[2]==='t'?'<textarea id="'+id+'" data-k="'+f[0]+'">'+esc(val)+'</textarea>':'<input type="text" id="'+id+'" data-k="'+f[0]+'" value="'+esc(val).replace(/"/g,'&quot;')+'">')+'</div>'}).join('')}
+function fit(){var s=$('#sheet');for(var fs=17;fs>=8;fs-=0.5){s.style.fontSize=fs+'px';if(s.scrollHeight<=s.clientHeight+1)break}}
+function scale(){var w=$('#pvw').clientWidth,k=Math.min(1,w/794);$('#sheet').style.transform='scale('+k+')';$('#pvw').style.height=(1123*k)+'px'}
+function draw(){var s=$('#sheet');s.className=$('#stampTop').checked?'stamp':'';s.innerHTML='<div class="ttl">'+T[cur].n+'</div>'+T[cur].b()+foot();fit();scale()}
+$('#chips').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(!k)return;cur=k;V={};chips();form();draw()});
+$('#fields').addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(k){V[k]=e.target.value;draw()}});
+$('#stampTop').addEventListener('change',draw);
+addEventListener('resize',scale);
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});$('#tab-docs').classList.toggle('hide',b.dataset.tab!=='docs');$('#tab-tools').classList.toggle('hide',b.dataset.tab!=='tools');if(b.dataset.tab==='docs')scale()}});
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function cap(sc){if(document.fonts&&document.fonts.ready)await document.fonts.ready;return html2canvas($('#sheet'),{scale:sc,backgroundColor:'#fff',useCORS:true,onclone:function(d){var s=d.getElementById('sheet');s.style.transform='none';d.getElementById('pvw').style.height='auto'}})}
+function msg(t){$('#msg').textContent=t||''}
+$('#bPdf').onclick=async function(){try{msg('Preparing PDF…');var c=await cap(2.5);var p=new window.jspdf.jsPDF({unit:'mm',format:'a4'});p.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);p.save(T[cur].n+'.pdf');msg('PDF ready.')}catch(e){msg('Could not create PDF: '+e.message)}};
+$('#bJpg').onclick=async function(){try{msg('Preparing JPG 4K…');var c=await cap(3840/1123);c.toBlob(function(b){dl(b,T[cur].n+'-4K.jpg');msg('JPG ready (4K).')},'image/jpeg',0.95)}catch(e){msg('Could not create JPG: '+e.message)}};
+$('#bPrint').onclick=function(){window.print()};
+
+function loadCv(file,max){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=function(){rej(new Error('Image could not be read'))};im.src=u})}
+var files=[];
+$('#ip').onchange=function(e){files=[].slice.call(e.target.files);$('#ipt').innerHTML='';files.forEach(function(f){var i=new Image();i.src=URL.createObjectURL(f);$('#ipt').appendChild(i)});$('#ipm').textContent=files.length+' image(s) selected.'};
+$('#ipgo').onclick=async function(){if(!files.length){$('#ipm').textContent='Please choose at least one image.';return}try{$('#ipm').textContent='Creating PDF…';var p=new window.jspdf.jsPDF({unit:'mm',format:'a4'});for(var i=0;i<files.length;i++){var c=await loadCv(files[i],2000),r=Math.min(190/c.width,277/c.height),w=c.width*r,h=c.height*r;if(i)p.addPage();p.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',(210-w)/2,(297-h)/2,w,h)}p.save('images.pdf');$('#ipm').textContent='PDF ready.'}catch(e){$('#ipm').textContent='Error: '+e.message}};
+$('#kgo').onclick=async function(){var f=$('#kf').files[0],kb=parseFloat($('#kk').value);if(!f||!(kb>0)){$('#km').textContent='Choose a photo and enter the target size in KB.';return}try{$('#km').textContent='Working…';var base=await loadCv(f,4000),sc=1,best=null;for(var t=0;t<10&&!best;t++){var c=document.createElement('canvas');c.width=Math.max(20,Math.round(base.width*sc));c.height=Math.max(20,Math.round(base.height*sc));c.getContext('2d').drawImage(base,0,0,c.width,c.height);var lo=0.05,hi=0.95;for(var k=0;k<9;k++){var q=(lo+hi)/2,b=await new Promise(function(r){c.toBlob(r,'image/jpeg',q)});if(b.size<=kb*1024){best=b;lo=q}else hi=q}sc*=0.8}if(!best){$('#km').textContent='Could not reach that size. Try a larger target.';return}dl(best,'photo-'+Math.round(best.size/1024)+'KB.jpg');$('#km').textContent='Done: '+(best.size/1024).toFixed(1)+' KB (target '+kb+' KB). Download started.'}catch(e){$('#km').textContent='Error: '+e.message}};
+chips();form();draw();
+})();
+</script>
+</body>
+</html>
