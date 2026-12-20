@@ -1,0 +1,29 @@
+{
+ "name": "Shehzad Pic Resize Pro",
+ "short_name": "Shehzad Pics",
+ "description": "Free image resizer, compressor, passport photo maker and NADRA proforma tools.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f1ff",
+ "theme_color": "#8438df",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
