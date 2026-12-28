@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Softwares – Shehzad Edit Pics</title>
+<meta name="description" content="Download software from Shehzad Edit Pics, with screenshots and details.">
+<style>
+:root{color-scheme:light;--bg:#f6f2fc;--card:#fff;--ink:#22143a;--dim:#6b5c85;--line:#e3d8f4;--brand:#8438df;--deep:#3d1673}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#150d24;--card:#211636;--ink:#f1eafd;--dim:#b4a5d0;--line:#38275a;--brand:#a768f5;--deep:#2b1250}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:20px 16px 28px}
+.wrap{max-width:900px;margin:auto}
+header a{color:#e6d6ff;text-decoration:none}
+h1{font-size:2rem;margin-top:12px;line-height:1.2;overflow-wrap:anywhere}
+main{padding:20px 16px 48px}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:16px}
+.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;color:inherit;text-decoration:none}
+.item:hover,.item:focus-visible{border-color:var(--brand)}
+.item h2{font-size:1.2rem;color:var(--brand);overflow-wrap:anywhere}
+small{color:var(--dim)}
+.shots{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
+.shots img{height:170px;border-radius:8px;border:1px solid var(--line)}
+.big img{height:340px}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin:16px 8px 0 0;font-weight:600}
+h3{margin:28px 0 8px}
+dl{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+dt{color:var(--dim);padding:6px 16px 6px 0}dd{padding:6px 0;overflow-wrap:anywhere}
+.about{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">← Home</a> &nbsp; <a href="software.html">All softwares</a><h1 id="title">Softwares</h1></div></header>
+<main class="wrap" id="app">Loading…</main>
+<script>
+const REPO='shehzadeditpics/shehzadeditpics.github.io';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const isImg=a=>/\.(png|jpe?g|webp|gif)$/i.test(a.name);
+const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
+const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const platform=n=>({apk:'Android',exe:'Windows',msi:'Windows',dmg:'macOS',deb:'Linux',zip:'ZIP archive',rar:'RAR archive'})[n.split('.').pop().toLowerCase()]||'Other';
+const shots=(r,n)=>{const i=r.assets.filter(isImg).slice(0,n);return i.length?'<div class="shots'+(n>3?' big':'')+'">'+i.map((a,k)=>`<img src="${esc(a.browser_download_url)}" alt="Screenshot ${k+1}" loading="lazy">`).join('')+'</div>':''};
+const name=r=>r.name||r.tag_name;
+
+function list(all){
+  app.innerHTML='<input id="q" type="search" placeholder="Search software" aria-label="Search software"><div id="rows"></div>';
+  const draw=q=>{
+    const found=all.filter(r=>name(r).toLowerCase().includes(q.toLowerCase()));
+    document.getElementById('rows').innerHTML=found.map(r=>{
+      const f=r.assets.find(a=>!isImg(a));
+      return `<a class="item" href="?id=${r.id}"><h2>${esc(name(r))}</h2><small>${f?esc(platform(f.name))+', '+size(f.size)+', ':''}${date(r.published_at)}</small>${shots(r,3)}</a>`;
+    }).join('')||(all.length?'No software matches that name.':'No software has been added yet. Check back soon.');
+  };
+  document.getElementById('q').oninput=e=>draw(e.target.value);
+  draw('');
+}
+
+function detail(r){
+  if(!r){app.textContent='This software was not found. Open "All softwares" to see the list.';return}
+  document.title=name(r)+' – Shehzad Edit Pics';
+  document.getElementById('title').textContent=name(r);
+  const files=r.assets.filter(a=>!isImg(a));
+  const info=[['Version',r.tag_name],['Released',date(r.published_at)]];
+  if(files[0])info.push(['Platform',platform(files[0].name)],['File name',files[0].name],['Size',size(files[0].size)],['Downloads',files[0].download_count]);
+  const text=[];
+  // Release notes: "Label: value" lines become info rows, everything else is the description.
+  (r.body||'').split(/\r?\n/).forEach(l=>{
+    const m=l.match(/^([^:]{2,30}):\s+(.+)$/);
+    m?info.push([m[1],m[2]]):text.push(l);
+  });
+  app.innerHTML=shots(r,10)
+    +files.map(f=>`<a class="btn" href="${esc(f.browser_download_url)}">Download ${esc(f.name)}</a>`).join('')
+    +(text.join('').trim()?'<h3>About</h3><p class="about" dir="auto">'+esc(text.join('\n').trim())+'</p>':'')
+    +'<h3>Information</h3><dl>'+info.map(([k,v])=>`<dt>${esc(k)}</dt><dd dir="auto">${esc(v)}</dd>`).join('')+'</dl>';
+}
+
+fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(all=>{
+    const id=new URLSearchParams(location.search).get('id');
+    id?detail(all.find(r=>r.id==id)):list(all);
+  })
+  .catch(()=>app.textContent='The software list could not load. Check your internet and refresh the page in a few minutes.');
+</script>
+</body>
+</html>
