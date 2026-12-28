@@ -82,7 +82,7 @@ fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/re
   if(apk)document.querySelectorAll('.apk').forEach(a=>a.href=apk.browser_download_url);
   document.getElementById('ver').textContent=(r.tag_name.match(/v[\d.]+$/i)||[r.tag_name])[0];
   if(!pics.length)return;
-  document.querySelector('.phone').src=pics[0].browser_download_url;
+  document.querySelector('.phone').src=pics[1].browser_download_url;
   const g=document.getElementById('gallery');
   pics.forEach((p,i)=>{const im=new Image();im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.loading='lazy';im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
   document.getElementById('shots').hidden=false;
