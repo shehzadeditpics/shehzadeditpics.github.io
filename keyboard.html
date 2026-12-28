@@ -32,7 +32,7 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px 16px}foot
 <h1>Shehzad Urdu Keyboard</h1><p class="urdu red">رومن اردو لکھیں، اردو پائیں</p>
 <p>Roman Urdu likhein aur khoobsurat Urdu script foran payein — WhatsApp, Facebook aur har app me.<br>Conversion engine, keypress sound aur premium dynamic themes ke sath.</p>
 <p id="download"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest" id="dl">⬇ Download APK (Free)</a></p>
-<img class="phone" src="icon-512.png" onerror="this.onerror=null;this.src='icon-512.png'" alt="Shehzad Urdu Keyboard">
+<img class="phone" style="visibility:hidden" src="icon-512.png" onerror="this.onerror=null;this.src='icon-512.png'" alt="Shehzad Urdu Keyboard">
 <div class="stats"><div class="stat"><b>Free</b>Download</div><div class="stat"><b>Roman→Urdu</b>Engine</div><div class="stat"><b>Urdu + English</b>Layouts</div><div class="stat"><b>Premium</b>Themes</div></div>
 </header>
 <section id="shots" hidden><h2>Screenshots</h2><div id="gallery" style="display:flex;gap:12px;overflow-x:auto"></div></section>
@@ -83,11 +83,11 @@ fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/re
   if(apk)document.querySelectorAll('.apk').forEach(a=>a.href=apk.browser_download_url);
   document.getElementById('ver').textContent=(r.tag_name.match(/v[\d.]+$/i)||[r.tag_name])[0];
   if(!pics.length)return;
-  // The floating picture is the keyboard icon (second screenshot in the release).
-  const icon=pics.find(p=>p.name.includes('205848'))||pics[1];
-  if(icon){const f=document.querySelector('.phone');f.src=icon.browser_download_url;f.style.cssText='width:240px;height:240px;object-fit:contain;border-radius:36px';}
   const g=document.getElementById('gallery');
-  pics.forEach((p,i)=>{const im=new Image();im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.loading='lazy';im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
+  pics.forEach((p,i)=>{const im=new Image();
+    // The app icon is the only square picture: use it for the fading picture.
+    im.addEventListener('load',()=>{const k=im.naturalWidth/im.naturalHeight;if(k<.8||k>1.25)return;
+      const f=document.querySelector('.phone');f.src=im.src;f.style.cssText='width:240px;height:240px;object-fit:contain;border-radius:36px';});im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
   document.getElementById('shots').hidden=false;
 }).catch(()=>{});
 </script></body></html>
