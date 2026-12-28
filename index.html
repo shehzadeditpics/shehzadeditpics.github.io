@@ -228,6 +228,7 @@ gtag('consent','default',{'ad_storage':__spG,'ad_user_data':__spG,'ad_personaliz
         <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="contact.html">Contact Us</a></li>
         <li><a href="faq.html">FAQ</a></li>
+        <li><a href="software.html">All Softwares</a></li>
         <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
         <li><a href="#" id="cookie-settings">Cookie Settings</a></li>
       </ul>
@@ -250,6 +251,20 @@ gtag('consent','default',{'ad_storage':__spG,'ad_user_data':__spG,'ad_personaliz
 (function(){var d=document.getElementById('about');if(!d)return;function o(){if(location.hash==='#about')d.open=true}o();addEventListener('hashchange',o);var l=document.getElementById('about-link');if(l)l.addEventListener('click',function(){d.open=true})})();
 </script>
 <script>window.__START__="home"</script>
+<script>
+// "All Softwares" tab: app.js redraws the menus, so add it again after each redraw.
+(function(){
+  function link(cls){var a=document.createElement('a');a.href='software.html';a.className=cls;a.textContent='All Softwares';return a}
+  function add(){
+    var n=document.getElementById('nav');
+    if(n&&n.firstChild&&!n.querySelector('.sw-nav'))n.insertBefore(link('sw-nav'),n.children[1]||null);
+    var m=document.querySelector('.mt .mg');
+    if(m&&!m.querySelector('.sw-tab'))m.appendChild(link('sw-tab'));
+  }
+  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();
+</script>
+<style>.sw-tab{font:inherit;font-weight:700;background:#8438df;color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;white-space:nowrap}nav a.sw-nav{background:#8438df;color:#fff;flex:none}.mt .mg{flex-wrap:wrap}</style>
 <script src="app.js" defer></script>
 <script>
 // Chat widget loads only after the first touch/scroll/key (or after 10s), so it never slows the first view.

@@ -31,7 +31,7 @@ dt{color:var(--dim);padding:6px 16px 6px 0}dd{padding:6px 0;overflow-wrap:anywhe
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">← Home</a> &nbsp; <a href="software.html">All softwares</a><h1 id="title">Softwares</h1></div></header>
+<header><div class="wrap"><a href="index.html">← Home</a> &nbsp; <a href="software.html">All Softwares</a><h1 id="title">All Softwares</h1></div></header>
 <main class="wrap" id="app">Loading…</main>
 <script>
 const REPO='shehzadeditpics/shehzadeditpics.github.io';
@@ -72,6 +72,7 @@ function detail(r){
   });
   app.innerHTML=shots(r,10)
     +files.map(f=>`<a class="btn" href="${esc(f.browser_download_url)}">Download ${esc(f.name)}</a>`).join('')
+    +(!text.join('').trim()&&files.some(f=>/\.apk$/i.test(f.name))?'<h3>About</h3><p>Keyboard app for Android phones.</p><h3>How to install</h3><p>Download the APK, open the file, and allow installation from this source if your phone asks. Then turn the keyboard on in Settings, under Language and input.</p>':'')
     +(text.join('').trim()?'<h3>About</h3><p class="about" dir="auto">'+esc(text.join('\n').trim())+'</p>':'')
     +'<h3>Information</h3><dl>'+info.map(([k,v])=>`<dt>${esc(k)}</dt><dd dir="auto">${esc(v)}</dd>`).join('')+'</dl>';
 }
