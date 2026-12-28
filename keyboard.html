@@ -2,20 +2,17 @@
 <title>Shehzad Urdu Keyboard – Roman Urdu Likhein, Urdu Payein</title>
 <meta name="description" content="Shehzad Urdu Keyboard: Roman Urdu to Urdu conversion, keypress sound, premium themes. Free download.">
 <style>
-@keyframes fade{0%,100%{opacity:1}50%{opacity:0}}
-.phone{animation:fade 4s ease-in-out infinite}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fff;color:#1e293b;overflow-x:hidden}
 a{text-decoration:none}nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:9;box-shadow:0 2px 14px #0001}
 .logo{font-weight:900;font-size:20px}.logo span{color:#c8102e}nav a{color:#334155;margin-left:16px;font-weight:600}
 .hero{position:relative;text-align:center;padding:60px 18px 40px;background:linear-gradient(180deg,#fff5f5,#eff6ff)}
 .letters{position:absolute;inset:0;overflow:hidden;pointer-events:none}.letters i{position:absolute;font-style:normal;font-size:34px;color:#c8102e22;animation:float 7s ease-in-out infinite}
-@keyframes fade{0%,100%{opacity:1}50%{opacity:0}}
-.phone{animation:fade 4s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
 h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.red{color:#c8102e}.urdu{font-size:clamp(24px,4vw,38px);direction:rtl}
 .btn{display:inline-block;background:#c8102e;color:#fff;padding:15px 34px;border-radius:14px;font-weight:800;font-size:18px;box-shadow:0 10px 24px #c8102e44;transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn2{background:#16a34a;box-shadow:0 10px 24px #16a34a44}
-.phone{width:min(320px,85vw);border-radius:34px;box-shadow:0 30px 60px #0003;margin:28px auto;display:block;animation:float 5s ease-in-out infinite}
+.phone{width:min(320px,85vw);border-radius:34px;box-shadow:0 30px 60px #0003;margin:28px auto;display:block;animation:fade 4s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:1}50%{opacity:0}}
 .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.stat{background:#fff;border-radius:16px;padding:16px 26px;box-shadow:0 8px 24px #0001}.stat b{font-size:24px;color:#c8102e;display:block}
 section{max-width:1100px;margin:auto;padding:46px 18px}h2{text-align:center;font-size:32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -58,12 +55,12 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px 16px}foot
 <tr><td>Platform</td><td>Android</td></tr><tr><td>Category</td><td>Keyboard / Tools</td></tr>
 <tr><td>Developer</td><td>Shehzad Hassan</td></tr><tr><td>License</td><td>Free</td></tr>
 <tr><td>Requirements</td><td>Android 8 ya naya</td></tr></table>
-<p style="text-align:center;margin-top:24px"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest">⬇ Download it now</a></p></section>
+<p style="text-align:center;margin-top:24px"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest">⬇ Abhi Download Karein</a></p></section>
 <section class="reveal" id="about"><h2>About — Meri Web 🌐</h2>
 <div class="card"><h3>Shehzad Pic Resize Pro</h3>
 <p>Ye keyboard <b><a href="https://shehzadeditpics.github.io/">shehzadeditpics.github.io</a></b> ki taraf se hai, jahan tamam tools bilkul <b>free</b> hain aur sign-up ki zaroorat nahi:</p>
 <p><span class="tool">Image Resizer</span><span class="tool">Image Compressor</span><span class="tool">Image Cropper</span><span class="tool">Image Converter</span><span class="tool">Passport Photo Maker</span><span class="tool">ID Photo</span><span class="tool">CNIC Merger</span><span class="tool">Signature to PNG</span><span class="tool">Nikah Nama</span><span class="tool">Birth / Death / Marriage Forms</span><span class="tool">Petition Writer</span></p>
-<p style="text-align:center"><a class="btn btn2" href="https://wa.me/923414006443" target="_blank">💬 Contact On WhatsApp</a></p></div></section>
+<p style="text-align:center"><a class="btn btn2" href="https://wa.me/923414006443" target="_blank">💬 WhatsApp Par Rabta Karein</a></p></div></section>
 <footer>© Shehzad Hassan — <a href="index.html">Home</a> | <a href="software.html">Softwares</a><br>Shehzad Pic Resize Pro</footer>
 <script>
 // floating Urdu letters
@@ -86,7 +83,9 @@ fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/re
   if(apk)document.querySelectorAll('.apk').forEach(a=>a.href=apk.browser_download_url);
   document.getElementById('ver').textContent=(r.tag_name.match(/v[\d.]+$/i)||[r.tag_name])[0];
   if(!pics.length)return;
-  document.querySelector('.phone').src=pics[1].browser_download_url;
+  // The floating picture is the keyboard icon (second screenshot in the release).
+  const icon=pics.find(p=>p.name.includes('205848'))||pics[1];
+  if(icon){const f=document.querySelector('.phone');f.src=icon.browser_download_url;f.style.cssText='width:240px;height:240px;object-fit:contain;border-radius:36px';}
   const g=document.getElementById('gallery');
   pics.forEach((p,i)=>{const im=new Image();im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.loading='lazy';im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
   document.getElementById('shots').hidden=false;
