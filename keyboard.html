@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shehzad Urdu Keyboard – Roman Urdu Likhein, Urdu Payein</title>
+<meta name="description" content="Shehzad Urdu Keyboard: Roman Urdu to Urdu conversion, keypress sound, premium themes. Free download.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fff;color:#1e293b;overflow-x:hidden}
+a{text-decoration:none}nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:9;box-shadow:0 2px 14px #0001}
+.logo{font-weight:900;font-size:20px}.logo span{color:#c8102e}nav a{color:#334155;margin-left:16px;font-weight:600}
+.hero{position:relative;text-align:center;padding:60px 18px 40px;background:linear-gradient(180deg,#fff5f5,#eff6ff)}
+.letters{position:absolute;inset:0;overflow:hidden;pointer-events:none}.letters i{position:absolute;font-style:normal;font-size:34px;color:#c8102e22;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.red{color:#c8102e}.urdu{font-size:clamp(24px,4vw,38px);direction:rtl}
+.btn{display:inline-block;background:#c8102e;color:#fff;padding:15px 34px;border-radius:14px;font-weight:800;font-size:18px;box-shadow:0 10px 24px #c8102e44;transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn2{background:#16a34a;box-shadow:0 10px 24px #16a34a44}
+.phone{width:min(320px,85vw);border-radius:34px;box-shadow:0 30px 60px #0003;margin:28px auto;display:block;animation:float 5s ease-in-out infinite}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.stat{background:#fff;border-radius:16px;padding:16px 26px;box-shadow:0 8px 24px #0001}.stat b{font-size:24px;color:#c8102e;display:block}
+section{max-width:1100px;margin:auto;padding:46px 18px}h2{text-align:center;font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:22px;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #0002}
+.card .ic{font-size:36px}.num{width:44px;height:44px;border-radius:50%;background:#c8102e;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+.demo{background:#0f172a;color:#fff;border-radius:22px;padding:26px;text-align:center}
+.demo input{width:min(520px,92%);padding:15px;border-radius:12px;border:0;font-size:18px;text-align:center}
+#out{font-size:34px;direction:rtl;min-height:52px;margin-top:16px;color:#fda4af}
+table{width:100%;border-collapse:collapse;background:#fff}td{padding:13px;border-bottom:1px solid #e2e8f0}td:first-child{font-weight:700;width:40%}
+.tool{display:inline-block;background:#eff6ff;color:#0369a1;padding:9px 15px;border-radius:20px;margin:5px;font-weight:600}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px 16px}footer a{color:#fda4af}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.on{opacity:1;transform:none}
+</style></head><body>
+<nav><div class="logo">Shehzad <span>Urdu Keyboard</span></div><div><a href="index.html">Home</a><a href="software.html">Softwares</a><a href="#download">Download</a><a href="#about">About</a></div></nav>
+<header class="hero"><div class="letters" id="letters"></div>
+<p class="urdu">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h1>Shehzad Urdu Keyboard</h1><p class="urdu red">رومن اردو لکھیں، اردو پائیں</p>
+<p>Roman Urdu likhein aur khoobsurat Urdu script foran payein — WhatsApp, Facebook aur har app me.<br>Conversion engine, keypress sound aur premium dynamic themes ke sath.</p>
+<p id="download"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest" id="dl">⬇ Download APK (Free)</a></p>
+<img class="phone" src="icon-512.png" onerror="this.onerror=null;this.src='icon-512.png'" alt="Shehzad Urdu Keyboard">
+<div class="stats"><div class="stat"><b>Free</b>Download</div><div class="stat"><b>Roman→Urdu</b>Engine</div><div class="stat"><b>Urdu + English</b>Layouts</div><div class="stat"><b>Premium</b>Themes</div></div>
+</header>
+<section id="shots" hidden><h2>Screenshots</h2><div id="gallery" style="display:flex;gap:12px;overflow-x:auto"></div></section>
+<section class="reveal"><h2>Live Demo — Try Karein ✍️</h2><div class="demo">
+<p>Neeche Roman Urdu likhein:</p><input id="inp" placeholder="maslan: assalam o alaikum, kya haal hai">
+<div id="out">السلام علیکم</div></div></section>
+<section class="reveal"><h2>Start Karna Bohat Asaan</h2><p style="text-align:center" class="urdu">تین آسان مراحل</p><div class="grid">
+<div class="card"><div class="num">1</div><h3>App Install Karein</h3><p>Upar Download button se APK download karke install karein.</p></div>
+<div class="card"><div class="num">2</div><h3>Keyboard Enable Karein</h3><p>Phone Settings → Languages &amp; Input → Shehzad Urdu Keyboard on karein.</p></div>
+<div class="card"><div class="num">3</div><h3>Roman Me Likhein</h3><p>Jese aap message karte hain wese likhein, Urdu khud ban jayegi.</p></div></div></section>
+<section class="reveal"><h2>Features 👌</h2><div class="grid">
+<div class="card"><div class="ic">🔤</div><h3>Roman Urdu → Urdu Engine</h3><p>Kh=خ، Ch=چ jese rules ke sath smart conversion, words khud bante hain.</p></div>
+<div class="card"><div class="ic">🔊</div><h3>Keypress Sound</h3><p>Har key dabane par premium sound feel.</p></div>
+<div class="card"><div class="ic">🎨</div><h3>Premium Dynamic Themes</h3><p>Crystal aur gradient designs, keyboard khulne par dynamic look.</p></div>
+<div class="card"><div class="ic">💡</div><h3>Word Suggestions</h3><p>Likhte hue agle words ki suggestions.</p></div>
+<div class="card"><div class="ic">🌐</div><h3>Urdu + English</h3><p>Ek tap se Urdu aur English layout switch.</p></div>
+<div class="card"><div class="ic">⚡</div><h3>Halka aur Fast</h3><p>Choti size, har Android phone par smooth.</p></div></div></section>
+<section class="reveal"><h2>App Info</h2><table>
+<tr><td>Naam</td><td>Shehzad Urdu Keyboard</td></tr><tr><td>Version</td><td id="ver">3.0.68</td></tr>
+<tr><td>Platform</td><td>Android</td></tr><tr><td>Category</td><td>Keyboard / Tools</td></tr>
+<tr><td>Developer</td><td>Shehzad Hassan</td></tr><tr><td>License</td><td>Free</td></tr>
+<tr><td>Requirements</td><td>Android 8 ya naya</td></tr></table>
+<p style="text-align:center;margin-top:24px"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest">⬇ Abhi Download Karein</a></p></section>
+<section class="reveal" id="about"><h2>About — Meri Web 🌐</h2>
+<div class="card"><h3>Shehzad Pic Resize Pro</h3>
+<p>Ye keyboard <b><a href="https://shehzadeditpics.github.io/">shehzadeditpics.github.io</a></b> ki taraf se hai, jahan tamam tools bilkul <b>free</b> hain aur sign-up ki zaroorat nahi:</p>
+<p><span class="tool">Image Resizer</span><span class="tool">Image Compressor</span><span class="tool">Image Cropper</span><span class="tool">Image Converter</span><span class="tool">Passport Photo Maker</span><span class="tool">ID Photo</span><span class="tool">CNIC Merger</span><span class="tool">Signature to PNG</span><span class="tool">Nikah Nama</span><span class="tool">Birth / Death / Marriage Forms</span><span class="tool">Petition Writer</span></p>
+<p style="text-align:center"><a class="btn btn2" href="https://wa.me/923414006443" target="_blank">💬 WhatsApp Par Rabta Karein</a></p></div></section>
+<footer>© Shehzad Hassan — <a href="index.html">Home</a> | <a href="software.html">Softwares</a><br>Shehzad Pic Resize Pro</footer>
+<script>
+// floating Urdu letters
+let L='ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہیے',box=document.getElementById('letters');
+for(let i=0;i<36;i++){let e=document.createElement('i');e.textContent=L[Math.floor(Math.random()*L.length)];
+e.style.left=Math.random()*96+'%';e.style.top=Math.random()*92+'%';e.style.animationDelay=(Math.random()*5)+'s';box.appendChild(e)}
+// Roman -> Urdu demo engine (basic)
+let map=[['kh','خ'],['ch','چ'],['sh','ش'],['gh','غ'],['zh','ژ'],['th','ٹھ'],['dh','ڈھ'],['bh','بھ'],['ph','پھ'],['jh','جھ'],['aa','آ'],['ee','ی'],['oo','و'],['ai','ے'],['au','و'],['a','ا'],['b','ب'],['p','پ'],['t','ت'],['j','ج'],['h','ح'],['d','د'],['r','ر'],['z','ز'],['s','س'],['f','ف'],['q','ق'],['k','ک'],['g','گ'],['l','ل'],['m','م'],['n','ن'],['w','و'],['v','و'],['y','ی'],['i','ی'],['u','و'],['o','و'],['e','ے'],['c','ک'],['x','کس']];
+let words={'assalam':'السلام','alaikum':'علیکم','kya':'کیا','haal':'حال','hai':'ہے','mein':'میں','mera':'میرا','naam':'نام','shukriya':'شکریہ','allah':'اللہ','muhammad':'محمد','pakistan':'پاکستان','urdu':'اردو','aap':'آپ','kaise':'کیسے','ho':'ہو','theek':'ٹھیک','bohat':'بہت','acha':'اچھا'};
+function conv(w){w=w.toLowerCase();if(words[w])return words[w];let o='';while(w){let hit=map.find(m=>w.startsWith(m[0]));if(hit){o+=hit[1];w=w.slice(hit[0].length)}else{o+=w[0];w=w.slice(1)}}return o}
+document.getElementById('inp').oninput=e=>{let v=e.target.value.trim();
+document.getElementById('out').textContent=v?v.split(/\s+/).map(conv).join(' '):'السلام علیکم'};
+// scroll reveal
+let io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script><script>
+// Download link, version and screenshots come from the latest GitHub release.
+fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+  const apk=r.assets.find(a=>/\.apk$/i.test(a.name)),pics=r.assets.filter(a=>/\.(png|jpe?g|webp)$/i.test(a.name));
+  if(apk)document.querySelectorAll('.apk').forEach(a=>a.href=apk.browser_download_url);
+  document.getElementById('ver').textContent=(r.tag_name.match(/v[\d.]+$/i)||[r.tag_name])[0];
+  if(!pics.length)return;
+  document.querySelector('.phone').src=pics[0].browser_download_url;
+  const g=document.getElementById('gallery');
+  pics.forEach((p,i)=>{const im=new Image();im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.loading='lazy';im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
+  document.getElementById('shots').hidden=false;
+}).catch(()=>{});
+</script></body></html>

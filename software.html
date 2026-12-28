@@ -41,7 +41,10 @@ const isImg=a=>/\.(png|jpe?g|webp|gif)$/i.test(a.name);
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
 const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 const platform=n=>({apk:'Android',exe:'Windows',msi:'Windows',dmg:'macOS',deb:'Linux',zip:'ZIP archive',rar:'RAR archive'})[n.split('.').pop().toLowerCase()]||'Other';
-const shots=(r,n)=>{const i=r.assets.filter(isImg).slice(0,n);return i.length?'<div class="shots'+(n>3?' big':'')+'">'+i.map((a,k)=>`<img src="${esc(a.browser_download_url)}" alt="Screenshot ${k+1}" loading="lazy">`).join('')+'</div>':''};
+// Pictures pasted into the release description: <img src="..."> or ![name](url)
+const IMG=/<img\b[^>]*?src=["'](https:[^"']+)["'][^>]*>|!\[[^\]]*\]\((https:[^)\s]+)[^)]*\)/gi;
+const bodyImgs=r=>[...(r.body||'').matchAll(IMG)].map(m=>({browser_download_url:m[1]||m[2]}));
+const shots=(r,n)=>{const i=r.assets.filter(isImg).concat(bodyImgs(r)).slice(0,n);return i.length?'<div class="shots'+(n>3?' big':'')+'">'+i.map((a,k)=>`<img src="${esc(a.browser_download_url)}" alt="Screenshot ${k+1}" loading="lazy">`).join('')+'</div>':''};
 const name=r=>r.name||r.tag_name;
 
 function list(all){
@@ -50,7 +53,7 @@ function list(all){
     const found=all.filter(r=>name(r).toLowerCase().includes(q.toLowerCase()));
     document.getElementById('rows').innerHTML=found.map(r=>{
       const f=r.assets.find(a=>!isImg(a));
-      return `<a class="item" href="?id=${r.id}"><h2>${esc(name(r))}</h2><small>${f?esc(platform(f.name))+', '+size(f.size)+', ':''}${date(r.published_at)}</small>${shots(r,3)}</a>`;
+      return `<a class="item" href="${/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id}"><h2>${esc(name(r))}</h2><small>${f?esc(platform(f.name))+', '+size(f.size)+', ':''}${date(r.published_at)}</small>${shots(r,3)}</a>`;
     }).join('')||(all.length?'No software matches that name.':'No software has been added yet. Check back soon.');
   };
   document.getElementById('q').oninput=e=>draw(e.target.value);
@@ -66,13 +69,13 @@ function detail(r){
   if(files[0])info.push(['Platform',platform(files[0].name)],['File name',files[0].name],['Size',size(files[0].size)],['Downloads',files[0].download_count]);
   const text=[];
   // Release notes: "Label: value" lines become info rows, everything else is the description.
-  (r.body||'').split(/\r?\n/).forEach(l=>{
+  (r.body||'').replace(IMG,'').split(/\r?\n/).forEach(l=>{
     const m=l.match(/^([^:]{2,30}):\s+(.+)$/);
     m?info.push([m[1],m[2]]):text.push(l);
   });
-  app.innerHTML=shots(r,10)
+  app.innerHTML=shots(r,30)
     +files.map(f=>`<a class="btn" href="${esc(f.browser_download_url)}">Download ${esc(f.name)}</a>`).join('')
-    +(!text.join('').trim()&&files.some(f=>/\.apk$/i.test(f.name))?'<h3>About</h3><p>Keyboard app for Android phones.</p><h3>How to install</h3><p>Download the APK, open the file, and allow installation from this source if your phone asks. Then turn the keyboard on in Settings, under Language and input.</p>':'')
+    +(!text.join('').trim()&&files.some(f=>/\.apk$/i.test(f.name))?'<h3>About</h3><p>Urdu and English keyboard for Android phones, with colour themes such as Ajrak Red, Neon Lights, Pakistan Green and Night Sky.</p><h3>How to install</h3><p>Download the APK, open the file, and allow installation from this source if your phone asks. Then turn the keyboard on in Settings, under Language and input.</p>':'')
     +(text.join('').trim()?'<h3>About</h3><p class="about" dir="auto">'+esc(text.join('\n').trim())+'</p>':'')
     +'<h3>Information</h3><dl>'+info.map(([k,v])=>`<dt>${esc(k)}</dt><dd dir="auto">${esc(v)}</dd>`).join('')+'</dl>';
 }
