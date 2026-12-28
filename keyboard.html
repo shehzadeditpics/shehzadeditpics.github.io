@@ -9,7 +9,9 @@ a{text-decoration:none}nav{display:flex;justify-content:space-between;align-item
 .logo{font-weight:900;font-size:20px}.logo span{color:#c8102e}nav a{color:#334155;margin-left:16px;font-weight:600}
 .hero{position:relative;text-align:center;padding:60px 18px 40px;background:linear-gradient(180deg,#fff5f5,#eff6ff)}
 .letters{position:absolute;inset:0;overflow:hidden;pointer-events:none}.letters i{position:absolute;font-style:normal;font-size:34px;color:#c8102e22;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+@keyframes fade{0%,100%{opacity:1}50%{opacity:0}}
+.phone{animation:fade 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
 h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.red{color:#c8102e}.urdu{font-size:clamp(24px,4vw,38px);direction:rtl}
 .btn{display:inline-block;background:#c8102e;color:#fff;padding:15px 34px;border-radius:14px;font-weight:800;font-size:18px;box-shadow:0 10px 24px #c8102e44;transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn2{background:#16a34a;box-shadow:0 10px 24px #16a34a44}
