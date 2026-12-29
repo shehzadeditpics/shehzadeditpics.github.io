@@ -1,5 +1,5 @@
 /* Shehzad Pic Resize Pro – service worker. Bump VERSION after every site update. */
-const VERSION='v13-2026-12-29';
+const VERSION='v14-2026-12-29';
 const CACHE='shehzad-'+VERSION;
 const CORE=["./", "index.html", "style.css", "app.js", "banner.jpg", "compare.jpg", "nikah-menu.js", "icon-192.png", "birth-registration-form.html", "bulk-image-resizer.html", "cnic-merger.html", "contact.html", "death-registration-form.html", "divorce-form.html", "faq.html", "id-photo-160x200.html", "image-compressor.html", "image-converter.html", "image-cropper.html", "image-editor.html", "image-resizer.html", "marriage-registration-form.html", "nikah-nama.html", "passport-photo-maker.html", "petition-writer.html", "privacy.html", "signature-to-png.html", "terms.html", "software.html", "keyboard.html", "img-1a402c034c.jpg", "img-2e3f597a68.png", "img-f7777b6aaf.png", "id-photo-model.js"];
 const CDN=['cdnjs.cloudflare.com','cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
