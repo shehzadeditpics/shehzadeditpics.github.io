@@ -31,7 +31,7 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px 16px}foot
 <p class="urdu">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <h1>Shehzad Urdu Keyboard</h1><p class="urdu red">رومن اردو لکھیں، اردو پائیں</p>
 <p>Roman Urdu likhein aur khoobsurat Urdu script foran payein — WhatsApp, Facebook aur har app me.<br>Conversion engine, keypress sound aur premium dynamic themes ke sath.</p>
-<p id="download"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest" id="dl">⬇ Download APK (Free)</a></p>
+<p id="download"><a class="btn apk" href="https://github.com/shehzadhassan1920-ctrl/shehzad-Keyboard.github/releases/latest/download/ShehzadKeyboard.apk" id="dl">⬇ Download APK (Free)</a></p>
 <img class="phone" style="visibility:hidden" src="icon-512.png" onerror="this.onerror=null;this.src='icon-512.png'" alt="Shehzad Urdu Keyboard">
 <div class="stats"><div class="stat"><b>Free</b>Download</div><div class="stat"><b>Roman→Urdu</b>Engine</div><div class="stat"><b>Urdu + English</b>Layouts</div><div class="stat"><b>Premium</b>Themes</div></div>
 </header>
@@ -55,7 +55,7 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:30px 16px}foot
 <tr><td>Platform</td><td>Android</td></tr><tr><td>Category</td><td>Keyboard / Tools</td></tr>
 <tr><td>Developer</td><td>Shehzad Hassan</td></tr><tr><td>License</td><td>Free</td></tr>
 <tr><td>Requirements</td><td>Android 8 ya naya</td></tr></table>
-<p style="text-align:center;margin-top:24px"><a class="btn apk" href="https://github.com/shehzadeditpics/shehzadeditpics.github.io/releases/latest">⬇ Abhi Download Karein</a></p></section>
+<p style="text-align:center;margin-top:24px"><a class="btn apk" href="https://github.com/shehzadhassan1920-ctrl/shehzad-Keyboard.github/releases/latest/download/ShehzadKeyboard.apk">⬇ Abhi Download Karein</a></p></section>
 <section class="reveal" id="about"><h2>About — Meri Web 🌐</h2>
 <div class="card"><h3>Shehzad Pic Resize Pro</h3>
 <p>Ye keyboard <b><a href="https://shehzadeditpics.github.io/">shehzadeditpics.github.io</a></b> ki taraf se hai, jahan tamam tools bilkul <b>free</b> hain aur sign-up ki zaroorat nahi:</p>
@@ -78,10 +78,9 @@ let io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.cla
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script><script>
 // Download link, version and screenshots come from the latest GitHub release.
-fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/releases?per_page=100').then(r=>r.ok?r.json():Promise.reject()).then(all=>{
+  const r=all.find(x=>!x.prerelease&&x.assets.some(a=>/\.apk$/i.test(a.name)&&/keyboard/i.test(x.name+' '+a.name)));if(!r)return;
   const apk=r.assets.find(a=>/\.apk$/i.test(a.name)),pics=r.assets.filter(a=>/\.(png|jpe?g|webp)$/i.test(a.name));
-  if(apk)document.querySelectorAll('.apk').forEach(a=>a.href=apk.browser_download_url);
-  document.getElementById('ver').textContent=(r.tag_name.match(/v[\d.]+$/i)||[r.tag_name])[0];
   if(!pics.length)return;
   const g=document.getElementById('gallery');
   pics.forEach((p,i)=>{const im=new Image();
@@ -90,4 +89,6 @@ fetch('https://api.github.com/repos/shehzadeditpics/shehzadeditpics.github.io/re
       const f=document.querySelector('.phone');f.src=im.src;f.style.cssText='width:240px;height:240px;object-fit:contain;border-radius:36px';});im.src=p.browser_download_url;im.alt='Screenshot '+(i+1);im.style.cssText='height:380px;border-radius:14px';g.appendChild(im)});
   document.getElementById('shots').hidden=false;
 }).catch(()=>{});
+// Version number of the newest build.
+fetch('https://raw.githubusercontent.com/shehzadhassan1920-ctrl/shehzad-Keyboard.github/main/control.json').then(r=>r.json()).then(j=>{const v=document.getElementById('ver');if(v)v.textContent='v'+j.latestVersion}).catch(()=>{});
 </script></body></html>
