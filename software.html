@@ -6,33 +6,55 @@
 <title>Softwares – Shehzad Edit Pics</title>
 <meta name="description" content="Download software from Shehzad Edit Pics, with screenshots and details.">
 <style>
-:root{color-scheme:light;--bg:#f6f2fc;--card:#fff;--ink:#22143a;--dim:#6b5c85;--line:#e3d8f4;--brand:#8438df;--deep:#3d1673}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#150d24;--card:#211636;--ink:#f1eafd;--dim:#b4a5d0;--line:#38275a;--brand:#a768f5;--deep:#2b1250}}
+:root{color-scheme:light;--bg:#f6f3fd;--card:#fff;--ink:#22143a;--dim:#6b5c85;--line:#e6dcf7;--brand:#7c35d9}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#130c22;--card:#1f1534;--ink:#f1eafd;--dim:#b4a5d0;--line:#35264f;--brand:#b07cf7}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-header{background:var(--deep);color:#fff;padding:20px 16px 28px}
-.wrap{max-width:900px;margin:auto}
-header a{color:#e6d6ff;text-decoration:none}
-h1{font-size:2rem;margin-top:12px;line-height:1.2;overflow-wrap:anywhere}
-main{padding:20px 16px 48px}
-input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:16px}
-.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;color:inherit;text-decoration:none}
-.item:hover,.item:focus-visible{border-color:var(--brand)}
-.item h2{font-size:1.2rem;color:var(--brand);overflow-wrap:anywhere}
-small{color:var(--dim)}
-.shots{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
-.shots img{height:170px;border-radius:8px;border:1px solid var(--line)}
-.big img{height:340px}
-.btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin:16px 8px 0 0;font-weight:600}
-h3{margin:28px 0 8px}
-dl{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
-dt{color:var(--dim);padding:6px 16px 6px 0}dd{padding:6px 0;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:auto}
+header{background:linear-gradient(125deg,#32106b,#7c35d9 55%,#d6409f);color:#fff;padding:18px 16px 58px}
+header a{color:#fff;text-decoration:none;font-size:.92rem;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:99px}
+h1{font-size:2rem;line-height:1.2;margin-top:20px;overflow-wrap:anywhere}
+#sub{opacity:.88}
+main{padding:0 14px 48px;margin-top:-30px}
+.bar{display:flex;gap:8px;background:var(--card);padding:8px;border-radius:16px;box-shadow:0 10px 28px rgba(50,16,107,.18)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+input{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.chips button{font:inherit;font-size:.9rem;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:99px;padding:6px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.card,.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card{border-top:5px solid var(--c);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(50,16,107,.16)}
+.top{display:flex;gap:14px;align-items:center;padding:16px 16px 10px}
+.ico{flex:none;width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:800;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+h2{font-size:1.12rem;line-height:1.3;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 10px;margin:5px 5px 0 0;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.new{background:#ffcf4a;color:#3b2600}
+.desc{padding:0 16px;color:var(--dim);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--dim);font-size:.82rem;padding:8px 16px 0}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:12px 16px}
+.shots img{height:150px;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
+.acts{display:flex;gap:10px;padding:6px 16px 16px;margin-top:auto;flex-wrap:wrap}
+.btn{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 16px;background:var(--c);color:#fff;border:2px solid var(--c);overflow-wrap:anywhere}
+.ghost{background:transparent;color:var(--ink)}
+.big .shots img{height:330px}
+h3{margin:26px 0 8px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+dl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+dt{color:var(--dim);font-size:.82rem}dd{font-weight:600;overflow-wrap:anywhere}
 .about{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{background:var(--card);border-radius:16px;padding:24px;text-align:center;grid-column:1/-1}
+dialog{margin:auto;border:0;background:transparent}dialog img{max-width:92vw;max-height:88vh;border-radius:12px}dialog::backdrop{background:rgba(10,4,24,.85)}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">← Home</a> &nbsp; <a href="software.html">All Softwares</a><h1 id="title">All Softwares</h1></div></header>
-<main class="wrap" id="app">Loading…</main>
+<header><div class="wrap"><a href="index.html">← Home</a> <a href="software.html">All Softwares</a><h1 id="title">All Softwares</h1><p id="sub">Apps and software by Shehzad Hassan</p></div></header>
+<main class="wrap" id="app"><p class="msg">Loading…</p></main>
+<dialog id="zoom" onclick="this.close()"><img alt="Large screenshot"></dialog>
 <script>
 const REPO='shehzadeditpics/shehzadeditpics.github.io';
 const app=document.getElementById('app');
@@ -44,49 +66,66 @@ const platform=n=>({apk:'Android',exe:'Windows',msi:'Windows',dmg:'macOS',deb:'L
 // Pictures pasted into the release description: <img src="..."> or ![name](url)
 const IMG=/<img\b[^>]*?src=["'](https:[^"']+)["'][^>]*>|!\[[^\]]*\]\((https:[^)\s]+)[^)]*\)/gi;
 const bodyImgs=r=>[...(r.body||'').matchAll(IMG)].map(m=>({browser_download_url:m[1]||m[2]}));
-const shots=(r,n)=>{const i=r.assets.filter(isImg).concat(bodyImgs(r)).slice(0,n);return i.length?'<div class="shots'+(n>3?' big':'')+'">'+i.map((a,k)=>`<img src="${esc(a.browser_download_url)}" alt="Screenshot ${k+1}" loading="lazy">`).join('')+'</div>':''};
+const shots=(r,n)=>{const i=r.assets.filter(isImg).concat(bodyImgs(r)).slice(0,n);return i.length?'<div class="shots">'+i.map((a,k)=>`<img src="${esc(a.browser_download_url)}" alt="Screenshot ${k+1}" loading="lazy">`).join('')+'</div>':''};
 const name=r=>r.name||r.tag_name;
+const COLORS=['#7c35d9','#d63384','#0f8a7e','#2563c9','#c2560c','#3f8f2f'];
+const color=r=>COLORS[r.id%COLORS.length];
+const files=r=>r.assets.filter(a=>!isImg(a));
+// Release notes: "Label: value" lines are information, the rest is the description.
+function notes(r){const info=[],text=[];(r.body||'').replace(IMG,'').split(/\r?\n/).forEach(l=>{const m=l.match(/^([^:]{2,30}):\s+(.+)$/);m?info.push([m[1].trim(),m[2]]):text.push(l)});return{info,text:text.join('\n').trim()}}
+const field=(r,k)=>(notes(r).info.find(i=>i[0].toLowerCase()===k)||[])[1];
+const category=r=>field(r,'category')||(files(r)[0]?platform(files(r)[0].name):'Other');
+const summary=r=>notes(r).text.replace(/[#*_`>]/g,'').trim()||(/keyboard/i.test(name(r))?'Urdu and English keyboard for Android with colour themes.':'');
+const icon=r=>`<div class="ico" data-id="${r.id}">${esc(name(r).charAt(0).toUpperCase())}</div>`;
+// Use a square picture (or one named icon/logo) as the app icon.
+function setIcons(all){all.forEach(r=>{const pics=r.assets.filter(isImg).concat(bodyImgs(r));pics.sort((a,b)=>/icon|logo/i.test(b.name)-/icon|logo/i.test(a.name));let done=false;pics.forEach(p=>{const im=new Image();im.onload=()=>{const k=im.width/im.height;if(!done&&k>.85&&k<1.18){done=true;const el=document.querySelector(`.ico[data-id="${r.id}"]`);if(el)el.replaceChildren(im)}};im.alt='';im.src=p.browser_download_url})})}
 
 function list(all){
-  app.innerHTML='<input id="q" type="search" placeholder="Search software" aria-label="Search software"><div id="rows"></div>';
-  const draw=q=>{
-    const found=all.filter(r=>name(r).toLowerCase().includes(q.toLowerCase()));
+  const cats=['All',...new Set(all.map(category))];
+  let cat='All';
+  document.getElementById('sub').textContent=all.length+(all.length===1?' app':' apps')+' available to download';
+  app.innerHTML='<div class="bar"><input id="q" type="search" placeholder="Search software" aria-label="Search software"><select id="sort" aria-label="Sort by"><option value="new">Newest</option><option value="name">A to Z</option><option value="top">Popular</option></select></div><div class="chips">'+cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')+'</div><div id="rows"></div>';
+  const q=document.getElementById('q'),sort=document.getElementById('sort');
+  const dl=r=>files(r).reduce((n,f)=>n+f.download_count,0);
+  const draw=()=>{
+    const found=all.filter(r=>(cat==='All'||category(r)===cat)&&name(r).toLowerCase().includes(q.value.trim().toLowerCase()));
+    found.sort((a,b)=>sort.value==='name'?name(a).localeCompare(name(b)):sort.value==='top'?dl(b)-dl(a):new Date(b.published_at)-new Date(a.published_at));
     document.getElementById('rows').innerHTML=found.map(r=>{
-      const f=r.assets.find(a=>!isImg(a));
-      return `<a class="item" href="${/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id}"><h2>${esc(name(r))}</h2><small>${f?esc(platform(f.name))+', '+size(f.size)+', ':''}${date(r.published_at)}</small>${shots(r,3)}</a>`;
-    }).join('')||(all.length?'No software matches that name.':'No software has been added yet. Check back soon.');
+      const f=files(r)[0],url=/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id;
+      const fresh=Date.now()-new Date(r.published_at)<2592e6;
+      return `<article class="card" style="--c:${color(r)}"><div class="top">${icon(r)}<div><h2>${esc(name(r))}</h2><span class="tag">${esc(category(r))}</span>${fresh?'<span class="tag new">New</span>':''}</div></div><p class="desc" dir="auto">${esc(summary(r))}</p><p class="meta">${f?size(f.size)+', ':''}updated ${date(r.published_at)}${dl(r)?', '+dl(r)+' downloads':''}</p>${shots(r,6)}<div class="acts">${f?`<a class="btn" href="${esc(f.browser_download_url)}">Download</a>`:''}<a class="btn ghost" href="${url}">Details</a></div></article>`;
+    }).join('')||`<p class="msg">${all.length?'No software matches. Try another name or choose All.':'No software has been added yet. Check back soon.'}</p>`;
+    setIcons(found);
   };
-  document.getElementById('q').oninput=e=>draw(e.target.value);
-  draw('');
+  q.oninput=sort.onchange=draw;
+  app.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;app.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  draw();
 }
 
 function detail(r){
-  if(!r){app.textContent='This software was not found. Open "All softwares" to see the list.';return}
+  if(!r){app.innerHTML='<p class="msg">This software was not found. Open All Softwares to see the list.</p>';return}
   document.title=name(r)+' – Shehzad Edit Pics';
   document.getElementById('title').textContent=name(r);
-  const files=r.assets.filter(a=>!isImg(a));
+  document.getElementById('sub').textContent=category(r);
+  const fs=files(r),n=notes(r);
   const info=[['Version',r.tag_name],['Released',date(r.published_at)]];
-  if(files[0])info.push(['Platform',platform(files[0].name)],['File name',files[0].name],['Size',size(files[0].size)],['Downloads',files[0].download_count]);
-  const text=[];
-  // Release notes: "Label: value" lines become info rows, everything else is the description.
-  (r.body||'').replace(IMG,'').split(/\r?\n/).forEach(l=>{
-    const m=l.match(/^([^:]{2,30}):\s+(.+)$/);
-    m?info.push([m[1],m[2]]):text.push(l);
-  });
-  app.innerHTML=shots(r,30)
-    +files.map(f=>`<a class="btn" href="${esc(f.browser_download_url)}">Download ${esc(f.name)}</a>`).join('')
-    +(!text.join('').trim()&&files.some(f=>/\.apk$/i.test(f.name))?'<h3>About</h3><p>Urdu and English keyboard for Android phones, with colour themes such as Ajrak Red, Neon Lights, Pakistan Green and Night Sky.</p><h3>How to install</h3><p>Download the APK, open the file, and allow installation from this source if your phone asks. Then turn the keyboard on in Settings, under Language and input.</p>':'')
-    +(text.join('').trim()?'<h3>About</h3><p class="about" dir="auto">'+esc(text.join('\n').trim())+'</p>':'')
-    +'<h3>Information</h3><dl>'+info.map(([k,v])=>`<dt>${esc(k)}</dt><dd dir="auto">${esc(v)}</dd>`).join('')+'</dl>';
+  if(fs[0])info.push(['Platform',platform(fs[0].name)],['Size',size(fs[0].size)],['Downloads',fs[0].download_count]);
+  info.push(...n.info);
+  app.innerHTML=`<div class="hero big" style="--c:${color(r)}"><div class="top">${icon(r)}<h2>${esc(name(r))}</h2></div>${shots(r,30)}<div class="acts">${fs.map(f=>`<a class="btn" href="${esc(f.browser_download_url)}">Download ${esc(f.name)}</a>`).join('')}</div></div>`
+    +(n.text?'<h3>About</h3><p class="about" dir="auto">'+esc(n.text)+'</p>':fs.some(f=>/\.apk$/i.test(f.name))&&/keyboard/i.test(name(r))?'<h3>About</h3><p>'+summary(r)+'</p>':'')
+    +(fs.some(f=>/\.apk$/i.test(f.name))?'<h3>How to install</h3><p>Download the APK, open the file, and allow installation from this source if your phone asks.</p>':'')
+    +'<h3>Information</h3><dl>'+info.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd dir="auto">${esc(v)}</dd></div>`).join('')+'</dl>';
+  setIcons([r]);
 }
+
+app.addEventListener('click',e=>{const i=e.target.closest('.shots img');if(!i)return;const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.showModal()});
+const show=all=>{const id=new URLSearchParams(location.search).get('id');id?detail(all.find(r=>r.id==id)):list(all)};
 
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
   .then(r=>{if(!r.ok)throw 0;return r.json()})
-  .then(all=>{
-    const id=new URLSearchParams(location.search).get('id');
-    id?detail(all.find(r=>r.id==id)):list(all);
-  })
-  .catch(()=>app.textContent='The software list could not load. Check your internet and refresh the page in a few minutes.');
+  .then(all=>{try{localStorage.setItem('sw-list',JSON.stringify(all))}catch(e){}show(all)})
+  .catch(()=>{let old;try{old=JSON.parse(localStorage.getItem('sw-list'))}catch(e){}
+    old?show(old):app.innerHTML='<p class="msg">The software list could not load. Check your internet and refresh the page in a few minutes.</p>'});
 </script>
 </body>
 </html>

@@ -257,14 +257,14 @@ gtag('consent','default',{'ad_storage':__spG,'ad_user_data':__spG,'ad_personaliz
   function link(cls){var a=document.createElement('a');a.href='software.html';a.className=cls;a.textContent='All Softwares';return a}
   function add(){
     var n=document.getElementById('nav');
-    if(n&&n.firstChild&&!n.querySelector('.sw-nav'))n.insertBefore(link('sw-nav'),n.children[1]||null);
+    if(n&&n.firstChild&&!n.querySelector('.sw-nav'))n.insertBefore(link('sw-nav'),n.children[2]||null);
     var m=document.querySelector('.mt .mg');
-    if(m&&!m.querySelector('.sw-tab'))m.appendChild(link('sw-tab'));
+    if(m&&!m.querySelector('.sw-tab'))m.insertBefore(link('sw-tab'),m.children[1]||null);
   }
   new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();
 </script>
-<style>.mt .mg a.sw-tab{flex:1 0 calc(100% - 28px);margin:6px 14px 10px;padding:10px;text-align:center;background:#8438df;color:#fff;border:0;border-radius:999px;font-weight:800}nav a.sw-nav{background:#8438df;color:#fff;flex:none}.mt .mg{flex-wrap:wrap}</style>
+<style>.mt .mg a.sw-tab{flex:1 0 auto;align-self:center;margin:0 2px;padding:6px 12px;background:rgba(132,56,223,.12);color:var(--ac);border:0;border-radius:999px;font-weight:700}nav a.sw-nav{background:rgba(132,56,223,.12);color:var(--ac);font-weight:700}</style>
 <script src="app.js" defer></script>
 <script>
 // Chat widget loads only after the first touch/scroll/key (or after 10s), so it never slows the first view.
