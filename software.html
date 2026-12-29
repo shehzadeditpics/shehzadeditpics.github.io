@@ -54,6 +54,25 @@ dialog{margin:auto;border:0;background:transparent}dialog img{max-width:92vw;max
 .tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.96)}
 .tile .ico{width:82px;height:82px;border-radius:22px;font-size:2.2rem;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
 .tile h2{font-size:.92rem;line-height:1.35}
+/* purple and cyan theme */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14082b;--dim:#5f5478;--line:#e4d9f5;--brand:#5200a8}
+header{background:#5200a8;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+main{margin-top:0;padding-top:20px}
+section{max-width:460px;margin:8px auto 34px;text-align:center}
+section h2{font-size:1.7rem;font-weight:900;margin-bottom:14px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.os{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 8px 26px;background:#5200a8;color:#72ffda;text-decoration:none;border:5px solid #72ffda;border-bottom-width:11px;border-radius:20px;transition:transform .12s,background .12s}
+.os:hover{background:#6200c4}.os:active{transform:translateY(4px)}
+.os svg{width:76px;height:76px;fill:none;stroke:#00fff7;stroke-width:1.8;stroke-linecap:round}
+.os h3{margin:0;font-size:1.15rem;font-weight:900;text-transform:uppercase}
+.empty{text-align:center;padding:44px 20px;border:4px solid #72ffda;border-radius:20px}
+.empty svg{width:64px;height:64px;fill:none;stroke:var(--brand);stroke-width:1.6;margin-bottom:12px}
+.empty p{color:var(--dim)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--brand);border:2px solid var(--brand);border-radius:12px;padding:8px 12px;font-weight:700}
+.tabs a[aria-current]{background:var(--brand);color:#72ffda}
+input{width:100%;margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){.os,.tile{transition:none}}
 </style>
 </head>
 <body>
@@ -67,7 +86,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const isImg=a=>/\.(png|jpe?g|webp|gif)$/i.test(a.name);
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
 const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-const platform=n=>({apk:'Android',exe:'Windows',msi:'Windows',dmg:'macOS',deb:'Linux',zip:'ZIP archive',rar:'RAR archive'})[n.split('.').pop().toLowerCase()]||'Other';
+const platform=n=>({apk:'Android',exe:'Windows',msi:'Windows',dmg:'macOS',deb:'Linux',aab:'Android',ipa:'iOS',pkg:'macOS',appimage:'Linux',zip:'ZIP archive',rar:'RAR archive'})[n.split('.').pop().toLowerCase()]||'Other';
 // Pictures pasted into the release description: <img src="..."> or ![name](url)
 const IMG=/<img\b[^>]*?src=["'](https:[^"']+)["'][^>]*>|!\[[^\]]*\]\((https:[^)\s]+)[^)]*\)/gi;
 const bodyImgs=r=>[...(r.body||'').matchAll(IMG)].map(m=>({browser_download_url:m[1]||m[2]}));
@@ -85,25 +104,37 @@ const icon=r=>`<div class="ico" data-id="${r.id}">${esc(name(r).charAt(0).toUppe
 // Use a square picture (or one named icon/logo) as the app icon.
 function setIcons(all){all.forEach(r=>{const pics=r.assets.filter(isImg).concat(bodyImgs(r));pics.sort((a,b)=>/icon|logo/i.test(b.name)-/icon|logo/i.test(a.name));let done=false;pics.forEach(p=>{const im=new Image();im.onload=()=>{const k=im.width/im.height;if(!done&&k>.85&&k<1.18){done=true;const el=document.querySelector(`.ico[data-id="${r.id}"]`);if(el)el.replaceChildren(im)}};im.alt='';im.src=p.browser_download_url})})}
 
-function list(all){
-  const cats=['All',...new Set(all.map(category))];
-  let cat='All';
-  document.getElementById('sub').textContent=all.length+(all.length===1?' app':' apps')+' available to download';
-  app.innerHTML='<div class="bar"><input id="q" type="search" placeholder="Search software" aria-label="Search software"><select id="sort" aria-label="Sort by"><option value="new">Newest</option><option value="name">A to Z</option><option value="top">Popular</option></select></div><div class="chips">'+cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')+'</div><div id="rows"></div>';
-  const q=document.getElementById('q'),sort=document.getElementById('sort');
-  const dl=r=>files(r).reduce((n,f)=>n+f.download_count,0);
+const OS={
+  windows:['Windows','#5200a8','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
+  mac:['Mac','#5200a8','<rect x="5" y="5" width="14" height="10" rx="2"/><path d="M2 19h20"/>'],
+  android:['Android','#5200a8','<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/>'],
+  ios:['iOS','#5200a8','<rect x="7" y="2" width="10" height="20" rx="4"/><path d="M10.5 5h3"/>']};
+// A "Platform: Windows" line in the release notes wins; otherwise the file type decides.
+const osOf=r=>{const w=(field(r,'platform')||files(r).map(f=>platform(f.name)).find(x=>/windows|android|ios|macos/i.test(x))||'').toLowerCase();return /win/.test(w)?'windows':/mac/.test(w)?'mac':/android/.test(w)?'android':/ios|iphone|ipad/.test(w)?'ios':''};
+const glyph=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${OS[k][2]}</svg>`;
+const count=n=>n?n+(n===1?' app':' apps'):'Coming soon';
+
+function hub(){
+  document.getElementById('sub').textContent='';
+  const card=k=>`<a class="os" href="?os=${k}">${glyph(k)}<h3>${OS[k][0]}</h3></a>`;
+  app.innerHTML=[['Computer',['windows','mac']],['Mobile',['android','ios']]].map(([t,ks])=>`<section><h2>${t}</h2><div class="hub">${ks.map(card).join('')}</div></section>`).join('');
+}
+
+function list(all,k){
+  const [label,c]=OS[k],mine=all.filter(r=>osOf(r)===k).sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
+  document.title=label+' software – Shehzad Edit Pics';
+  document.getElementById('title').textContent=label+' software';
+  document.getElementById('sub').textContent=count(mine.length);
+  const tabs='<nav class="tabs">'+Object.keys(OS).map(x=>`<a style="--c:${OS[x][1]}" href="?os=${x}"${x===k?' aria-current="page"':''}>${OS[x][0]}</a>`).join('')+'</nav>';
+  if(!mine.length){app.innerHTML=tabs+`<div class="empty" style="--c:${c}">${glyph(k)}<h2>${label} apps are coming soon</h2><p>Nothing to download here yet.</p></div>`;return}
+  app.innerHTML=tabs+'<input id="q" type="search" placeholder="Search '+label+' software" aria-label="Search software"><div id="rows"></div>';
+  const q=document.getElementById('q');
   const draw=()=>{
-    const found=all.filter(r=>(cat==='All'||category(r)===cat)&&name(r).toLowerCase().includes(q.value.trim().toLowerCase()));
-    found.sort((a,b)=>sort.value==='name'?name(a).localeCompare(name(b)):sort.value==='top'?dl(b)-dl(a):new Date(b.published_at)-new Date(a.published_at));
-    document.getElementById('rows').innerHTML=found.map(r=>{
-      const url=/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id;
-      return `<a class="tile" style="--c:${color(r)}" href="${url}">${icon(r)}<h2 dir="auto">${esc(name(r))}</h2></a>`;
-    }).join('')||`<p class="msg">${all.length?'No software matches. Try another name or choose All.':'No software has been added yet. Check back soon.'}</p>`;
+    const found=mine.filter(r=>name(r).toLowerCase().includes(q.value.trim().toLowerCase()));
+    document.getElementById('rows').innerHTML=found.map(r=>`<a class="tile" style="--c:${c}" href="${k==='android'&&/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id}">${icon(r)}<h2 dir="auto">${esc(name(r))}</h2></a>`).join('')||'<p class="msg">No software matches that name.</p>';
     setIcons(found);
   };
-  q.oninput=sort.onchange=draw;
-  app.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;app.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
-  draw();
+  q.oninput=draw;draw();
 }
 
 function detail(r){
@@ -123,7 +154,7 @@ function detail(r){
 }
 
 app.addEventListener('click',e=>{const i=e.target.closest('.shots img');if(!i)return;const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.showModal()});
-const show=all=>{const id=new URLSearchParams(location.search).get('id');id?detail(all.find(r=>r.id==id)):list(all)};
+const show=all=>{const p=new URLSearchParams(location.search),id=p.get('id'),os=p.get('os');id?detail(all.find(r=>r.id==id)):OS.hasOwnProperty(os)?list(all,os):hub(all)};
 
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
   .then(r=>{if(!r.ok)throw 0;return r.json()})
