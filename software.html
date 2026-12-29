@@ -49,6 +49,11 @@ dt{color:var(--dim);font-size:.82rem}dd{font-weight:600;overflow-wrap:anywhere}
 dialog{margin:auto;border:0;background:transparent}dialog img{max-width:92vw;max-height:88vh;border-radius:12px}dialog::backdrop{background:rgba(10,4,24,.85)}
 :focus-visible{outline:3px solid #f0a020;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+#rows{grid-template-columns:repeat(auto-fill,minmax(105px,150px));justify-content:center;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 14px;text-align:center;text-decoration:none;color:var(--ink);border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 70%);transition:transform .18s}
+.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.96)}
+.tile .ico{width:82px;height:82px;border-radius:22px;font-size:2.2rem;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.tile h2{font-size:.92rem;line-height:1.35}
 </style>
 </head>
 <body>
@@ -91,9 +96,8 @@ function list(all){
     const found=all.filter(r=>(cat==='All'||category(r)===cat)&&name(r).toLowerCase().includes(q.value.trim().toLowerCase()));
     found.sort((a,b)=>sort.value==='name'?name(a).localeCompare(name(b)):sort.value==='top'?dl(b)-dl(a):new Date(b.published_at)-new Date(a.published_at));
     document.getElementById('rows').innerHTML=found.map(r=>{
-      const f=files(r)[0],url=/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id;
-      const fresh=Date.now()-new Date(r.published_at)<2592e6;
-      return `<article class="card" style="--c:${color(r)}"><div class="top">${icon(r)}<div><h2>${esc(name(r))}</h2><span class="tag">${esc(category(r))}</span>${fresh?'<span class="tag new">New</span>':''}</div></div><p class="desc" dir="auto">${esc(summary(r))}</p><p class="meta">${f?size(f.size)+', ':''}updated ${date(r.published_at)}${dl(r)?', '+dl(r)+' downloads':''}</p><div class="acts">${f?`<a class="btn" href="${esc(f.browser_download_url)}">Download</a>`:''}<a class="btn ghost" href="${url}">Details</a></div></article>`;
+      const url=/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id;
+      return `<a class="tile" style="--c:${color(r)}" href="${url}">${icon(r)}<h2 dir="auto">${esc(name(r))}</h2></a>`;
     }).join('')||`<p class="msg">${all.length?'No software matches. Try another name or choose All.':'No software has been added yet. Check back soon.'}</p>`;
     setIcons(found);
   };
