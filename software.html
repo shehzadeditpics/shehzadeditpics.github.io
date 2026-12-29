@@ -93,7 +93,7 @@ function list(all){
     document.getElementById('rows').innerHTML=found.map(r=>{
       const f=files(r)[0],url=/keyboard/i.test(name(r))?'keyboard.html':'?id='+r.id;
       const fresh=Date.now()-new Date(r.published_at)<2592e6;
-      return `<article class="card" style="--c:${color(r)}"><div class="top">${icon(r)}<div><h2>${esc(name(r))}</h2><span class="tag">${esc(category(r))}</span>${fresh?'<span class="tag new">New</span>':''}</div></div><p class="desc" dir="auto">${esc(summary(r))}</p><p class="meta">${f?size(f.size)+', ':''}updated ${date(r.published_at)}${dl(r)?', '+dl(r)+' downloads':''}</p>${shots(r,6)}<div class="acts">${f?`<a class="btn" href="${esc(f.browser_download_url)}">Download</a>`:''}<a class="btn ghost" href="${url}">Details</a></div></article>`;
+      return `<article class="card" style="--c:${color(r)}"><div class="top">${icon(r)}<div><h2>${esc(name(r))}</h2><span class="tag">${esc(category(r))}</span>${fresh?'<span class="tag new">New</span>':''}</div></div><p class="desc" dir="auto">${esc(summary(r))}</p><p class="meta">${f?size(f.size)+', ':''}updated ${date(r.published_at)}${dl(r)?', '+dl(r)+' downloads':''}</p><div class="acts">${f?`<a class="btn" href="${esc(f.browser_download_url)}">Download</a>`:''}<a class="btn ghost" href="${url}">Details</a></div></article>`;
     }).join('')||`<p class="msg">${all.length?'No software matches. Try another name or choose All.':'No software has been added yet. Check back soon.'}</p>`;
     setIcons(found);
   };
