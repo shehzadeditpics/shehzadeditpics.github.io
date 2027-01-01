@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Softwares – Shehzad Edit Pics</title>
+<title>All Software – Shehzad Edit Pics</title>
 <meta name="description" content="Download software from Shehzad Edit Pics, with screenshots and details.">
 <style>
 :root{color-scheme:light;--bg:#f6f3fd;--card:#fff;--ink:#22143a;--dim:#6b5c85;--line:#e6dcf7;--brand:#7c35d9}
@@ -76,7 +76,7 @@ input{width:100%;margin-bottom:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">← Home</a> <a href="software.html">All Softwares</a><h1 id="title">All Softwares</h1><p id="sub">Apps and software by Shehzad Hassan</p></div></header>
+<header><div class="wrap"><a href="index.html">← Home</a> <a href="software.html">All Software</a><h1 id="title">All Software</h1><p id="sub">Apps and software by Shehzad Hassan</p></div></header>
 <main class="wrap" id="app"><p class="msg">Loading…</p></main>
 <dialog id="zoom" onclick="this.close()"><img alt="Large screenshot"></dialog>
 <script>
@@ -138,7 +138,7 @@ function list(all,k){
 }
 
 function detail(r){
-  if(!r){app.innerHTML='<p class="msg">This software was not found. Open All Softwares to see the list.</p>';return}
+  if(!r){app.innerHTML='<p class="msg">This software was not found. Open All Software to see the list.</p>';return}
   document.title=name(r)+' – Shehzad Edit Pics';
   document.getElementById('title').textContent=name(r);
   document.getElementById('sub').textContent=category(r);
@@ -158,11 +158,16 @@ app.addEventListener('click',e=>{const i=e.target.closest('.shots img');if(!i)re
 const latest=all=>{const seen=new Set();return [...all].sort((a,b)=>new Date(b.published_at)-new Date(a.published_at)).filter(r=>{const k=osOf(r)+'|'+name(r).replace(/[\s-]*(v|version)?\s*\d+(\.\d+)*\s*$/i,'').toLowerCase();return !r.prerelease&&!seen.has(k)&&seen.add(k)})};
 const show=all=>{const p=new URLSearchParams(location.search),id=p.get('id'),os=p.get('os');id?detail(all.find(r=>r.id==id)):OS.hasOwnProperty(os)?list(latest(all),os):hub()};
 
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
-  .then(r=>{if(!r.ok)throw 0;return r.json()})
-  .then(all=>{try{localStorage.setItem('sw-list',JSON.stringify(all))}catch(e){}show(all)})
-  .catch(()=>{let old;try{old=JSON.parse(localStorage.getItem('sw-list'))}catch(e){}
-    old?show(old):app.innerHTML='<p class="msg">The software list could not load. Check your internet and refresh the page in a few minutes.</p>'});
+const params=new URLSearchParams(location.search);
+if(!params.get('id')&&!OS.hasOwnProperty(params.get('os')))hub();
+else{
+  let cached;try{cached=JSON.parse(localStorage.getItem('sw-list'))}catch(e){}
+  if(cached)show(cached);
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
+    .then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(all=>{try{localStorage.setItem('sw-list',JSON.stringify(all))}catch(e){}show(all)})
+    .catch(()=>{if(!cached)app.innerHTML='<p class="msg">The software list could not load. Check your internet and refresh the page in a few minutes.</p><p class="msg"><a href="software.html">← Back to All Software</a></p>'});
+}
 </script>
 </body>
 </html>

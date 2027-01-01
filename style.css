@@ -71,7 +71,7 @@ nav a{font:inherit;font-weight:600;color:var(--tx);border:1px solid transparent;
 .ai-tool{border-color:var(--ac);background:linear-gradient(135deg,var(--pn),var(--bg2));box-shadow:0 8px 22px var(--sh)}.ai-tool b{color:var(--ac)}.ai-home{padding:6px 2px}.ai-home-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:white;font-size:30px;margin-bottom:10px}.ai-home h2{font-size:24px;margin-bottom:4px}.ai-home-preview{margin-top:16px;max-height:300px;border:1px solid var(--bd);border-radius:18px;background:var(--in);display:flex;justify-content:center;overflow:hidden}.ai-home-preview img{display:block;max-width:100%;max-height:300px;object-fit:contain}.ai-note{font-size:12px;margin-top:12px}.ai-home .ai-controls{margin-top:16px}
 
 
-/* ===== Five premium themes: Shehzad Pic Resize Pro ===== */
+/* ===== Five premium themes: Shehzad Edit Pics ===== */
 :root[data-sp-theme="royal"]{--h:216;--bg:#eef5ff;--bg2:#dceaff;--pn:#fff;--in:#f4f8ff;--bd:#c8dcf7;--tx:#102b50;--mu:#5d7391;--ac:#1765c8;--ac2:#e2ad45;--ok:#12875a;--er:#c83c4c;--sh:rgba(25,82,150,.14);color-scheme:light}
 :root[data-sp-theme="purple"]{--h:262;--bg:#fbf8ff;--bg2:#f1e8ff;--pn:#fff;--in:#f8f3ff;--bd:#e4d4fa;--tx:#2b1b40;--mu:#786b8a;--ac:#8438df;--ac2:#d84be8;--ok:#12875a;--er:#d6334a;--sh:rgba(111,57,170,.15);color-scheme:light}
 :root[data-sp-theme="neon"]{--h:190;--bg:#070b17;--bg2:#101b31;--pn:#101a2b;--in:#0b1424;--bd:#20435f;--tx:#eff8ff;--mu:#a6bad0;--ac:#00c9ff;--ac2:#e400ff;--ok:#46e6a5;--er:#ff8298;--sh:rgba(0,201,255,.16);color-scheme:dark}
@@ -96,7 +96,7 @@ nav a{font:inherit;font-weight:600;color:var(--tx);border:1px solid transparent;
 .sp-theme-saved{font-size:11px;color:#64748b;text-align:center;margin:15px 0 0}
 @media(max-width:420px){.sp-theme-dialog{padding:15px;border-radius:20px}.sp-theme-option{padding:9px}.sp-theme-preview{height:54px}}
 
-/* ===== Shehzad Pic Resize Pro: premium animated home experience ===== */
+/* ===== Shehzad Edit Pics: premium animated home experience ===== */
 .sp-home-hero{--hero-a:#102a56;--hero-b:#1768b8;--hero-c:#42d5e8;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(230px,.88fr);align-items:center;gap:18px;min-height:390px;padding:clamp(24px,4vw,48px);border-radius:30px;color:#fff;background:radial-gradient(circle at 80% 18%,color-mix(in srgb,var(--hero-c) 35%,transparent),transparent 32%),linear-gradient(125deg,var(--hero-a),var(--hero-b));box-shadow:0 24px 60px rgba(12,39,83,.22);}
 .sp-home-hero[data-slide="passport"]{--hero-a:#14294d;--hero-b:#3158a0;--hero-c:#b6d7ff}
 .sp-home-hero[data-slide="docs"]{--hero-a:#142f37;--hero-b:#126b75;--hero-c:#8cebd8}
